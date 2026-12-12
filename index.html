@@ -1766,16 +1766,8 @@
 
     function setFinaleCaption(text) {
       const wrap = document.getElementById('finale-caption');
-      const el = document.getElementById('finale-caption-text');
-      if (!wrap || !el) return;
-      if (!text) {
-        wrap.classList.remove('active');
-        return;
-      }
-      if (el.textContent !== text) {
-        el.textContent = text;
-      }
-      wrap.classList.add('active');
+      if (!wrap) return;
+      wrap.classList.remove('active');
     }
 
     function drawCoverImage(ctx, img, w, h, alpha = 1, zoom = 1) {
@@ -1932,7 +1924,6 @@
         const moonY = h * 0.2;
 
         if (p < 0.28) {
-          setFinaleCaption('Un bagliore lunare avvolge il topolino sulla riva...');
           const glowP = p / 0.28;
           const baseH = Math.min(w, h) * (isPortrait ? 0.2 : 0.24);
           if (ASSETS.beachMouse) {
@@ -1950,7 +1941,6 @@
           finaleCtx.arc(startX, startY, baseH * 0.95, 0, Math.PI * 2);
           finaleCtx.fill();
         } else {
-          setFinaleCaption('I razzi si accendono: rotta dritta verso la tua Luna!');
           const flyP = easeInOutCubic((p - 0.28) / 0.72);
           const mx = startX + (moonX - startX) * flyP - Math.sin(flyP * Math.PI) * (w * 0.08);
           const my = startY + (moonY - startY) * flyP;
@@ -1974,8 +1964,6 @@
         if (fadeIn < 1 && ASSETS.seaBg) {
           drawCoverImage(finaleCtx, ASSETS.seaBg, w, h, 1 - fadeIn, 1.06);
         }
-
-        setFinaleCaption('Attraverso stelle e nebulose, seguendo la luce delle tue tre fasi...');
 
         const ep = easeInOutCubic(p);
         const mx = w * (0.28 + ep * 0.28);
@@ -2005,7 +1993,6 @@
         const groundY = h * (isPortrait ? 0.68 : 0.67);
 
         if (p < 0.35) {
-          setFinaleCaption('Atterraggio morbido sulla superficie della Luna...');
           const landP = easeInOutCubic(p / 0.35);
           const my = h * 0.14 + (groundY - h * 0.14) * landP;
           const mouseH = Math.min(w, h) * (isPortrait ? 0.26 : 0.34);
@@ -2015,7 +2002,6 @@
             drawSpriteCentered(finaleCtx, ASSETS.flyMouse, cx, my, mouseH, (1 - landP) * 0.12, 1 - Math.max(0, (landP - 0.7) / 0.3));
           }
         } else {
-          setFinaleCaption('Finalmente insieme, sotto lo stesso cielo ✨');
           const hugP = Math.min(1, (p - 0.35) / 0.25);
           const coupleH = Math.min(w, h) * (isPortrait ? 0.42 : 0.52);
           const sway = Math.sin(tSec * 2.2) * 0.025;
