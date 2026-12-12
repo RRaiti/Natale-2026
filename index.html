@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Forum&family=Josefin+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Poiret+One&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -32,7 +32,7 @@
       min-height: 100dvh;
       background: radial-gradient(circle at 50% 6%, rgba(19, 44, 78, 0.92) 0%, rgba(9, 18, 34, 0.98) 54%, #040812 100%);
       color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Josefin Sans', sans-serif;
       overflow-x: hidden;
       overscroll-behavior-y: none;
     }
@@ -53,11 +53,14 @@
     }
 
     .font-serif-title {
-      font-family: 'Cinzel', serif;
+      font-family: 'Poiret One', cursive;
+      letter-spacing: 0.12em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65), 0 0 1px rgba(254, 243, 199, 0.55);
     }
 
     .font-poetic {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Forum', serif;
+      letter-spacing: 0.02em;
     }
 
     button, label, .ray-hotspot, #mouse-hotspot {
@@ -110,16 +113,17 @@
       align-items: center;
       justify-content: center;
       gap: 0.65rem;
-      padding: 0.9rem 2rem;
+      padding: 0.9rem 2.1rem;
       border-radius: 9999px;
       border: 2px solid #090e1c;
       background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #e11d48 100%);
       color: #fffbeb;
-      font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      letter-spacing: 0.14em;
+      font-family: 'Poiret One', cursive;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      font-weight: 600;
+      font-weight: 700;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
       cursor: pointer;
       box-shadow:
         0 0 0 1px rgba(254, 240, 199, 0.45),
@@ -141,12 +145,80 @@
       transform: translateY(0) scale(0.98);
     }
 
+    /* Schermata iniziale con i regali sotto l'albero */
+    #gifts-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 50% 40%, rgba(48, 24, 14, 0.92) 0%, rgba(12, 10, 18, 0.98) 72%, #05060c 100%);
+      transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+    }
+
+    #gifts-gate-overlay.hidden-gate {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scale(1.03);
+    }
+
+    .gifts-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid #090e1c;
+      background: #140f12;
+      box-shadow:
+        0 0 0 1px rgba(246, 211, 139, 0.35),
+        0 28px 75px rgba(0, 0, 0, 0.8);
+    }
+
+    #gifts-hotspot {
+      cursor: pointer;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .gifts-hit-area {
+      fill: rgba(254, 240, 199, 0.001);
+      stroke: transparent;
+      stroke-width: 3;
+      transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+    }
+
+    #gifts-hotspot:hover .gifts-hit-area,
+    #gifts-hotspot:focus-visible .gifts-hit-area {
+      fill: rgba(254, 240, 199, 0.14);
+      stroke: rgba(253, 224, 71, 0.8);
+      filter: drop-shadow(0 0 16px rgba(253, 224, 71, 0.85));
+    }
+
+    .gift-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: giftTwinkle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes giftTwinkle {
+      0%, 100% { transform: scale(0.75); opacity: 0.45; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
     /* Intro overlay */
     #intro-overlay {
       position: fixed;
       inset: 0;
       z-index: 50;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
@@ -161,6 +233,86 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
+    }
+
+    /* Stile cornice quando è caricata la vetrata personalizzata di Tre sfaccettature della Topa */
+    #intro-card.has-custom-bg {
+      max-width: 630px;
+      border-radius: 22px;
+      background: #070d1e;
+      padding: clamp(142px, 32vw, 224px) clamp(50px, 14.5vw, 108px) clamp(54px, 11.5vw, 86px);
+      box-shadow:
+        0 0 0 1px rgba(246, 211, 139, 0.42),
+        0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
+    #intro-card.has-custom-bg #real-intro-img {
+      object-fit: fill;
+    }
+
+    #intro-card.has-custom-bg #intro-fallback-rosette {
+      display: none;
+    }
+
+    #intro-card.has-custom-bg #intro-title {
+      font-size: clamp(1.22rem, 3.1vw, 1.92rem);
+      line-height: 1.22;
+      margin-bottom: 0.75rem;
+    }
+
+    #intro-card.has-custom-bg .intro-divider {
+      margin-bottom: 0.85rem;
+    }
+
+    #intro-card.has-custom-bg .intro-copy {
+      font-size: clamp(0.9rem, 2.05vw, 1.12rem);
+      line-height: 1.48;
+      margin-bottom: 1.2rem;
+    }
+
+    #intro-card.has-custom-bg .gem-button {
+      padding: 0.65rem 1.45rem;
+      font-size: clamp(0.78rem, 1.9vw, 0.9rem);
+      letter-spacing: 0.16em;
+    }
+
+    /* Controllo musicale flottante Art Déco */
+    #music-toggle-btn {
+      position: fixed;
+      left: max(14px, env(safe-area-inset-left));
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(246, 211, 139, 0.48);
+      background: rgba(7, 13, 30, 0.84);
+      color: #fef3c7;
+      font-family: 'Poiret One', cursive;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    #music-toggle-btn:hover {
+      transform: translateY(-1px);
+      background: rgba(16, 28, 58, 0.92);
+      border-color: rgba(246, 211, 139, 0.8);
+    }
+
+    #music-toggle-btn.playing .music-note-icon {
+      animation: musicPulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.22); opacity: 1; }
     }
 
     /* Cornice vetrata principale */
@@ -392,14 +544,114 @@
   <div class="stained-page-bg" aria-hidden="true"></div>
 
   <!-- =================================================================== -->
+  <!-- SCHERMATA 0: SALOTTO DI NATALE & COMPLEANNO (CLICCABILI SOLO I REGALI) -->
+  <!-- =================================================================== -->
+  <div id="gifts-gate-overlay" role="dialog" aria-modal="true" aria-label="Tocca i regali sotto l'albero per iniziare">
+    <!-- Barra discreta visibile solo in anteprima se l'immagine iniziale non viene trovata in automatico -->
+    <div id="gifts-upload-bar" class="hidden mb-3 px-3.5 py-2 rounded-full bg-slate-950/85 border border-amber-200/30 backdrop-blur-md flex items-center gap-3 text-xs text-amber-100/90">
+      <span>Anteprima: carica l'immagine di Natale &amp; Compleanno</span>
+      <label class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-200/45 text-amber-50 font-medium cursor-pointer transition">
+        Carica immagine
+        <input id="gifts-asset-input" type="file" accept="image/*" class="hidden" />
+      </label>
+    </div>
+
+    <div id="gifts-stage" class="gifts-frame select-none">
+      <!-- Fallback SVG visibile solo se l'immagine non è ancora caricata -->
+      <svg id="fallback-gifts-scene" viewBox="0 0 1600 900" class="w-full h-full object-cover block" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="fbRoomWall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2b1b14" />
+            <stop offset="100%" stop-color="#140c0a" />
+          </linearGradient>
+          <linearGradient id="fbSnowWin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f2547" />
+            <stop offset="100%" stop-color="#4e6e94" />
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#fbRoomWall)" />
+        <rect x="440" y="150" width="760" height="470" fill="url(#fbSnowWin)" stroke="#3b2316" stroke-width="14" />
+        <!-- Albero stilizzato sulla destra -->
+        <polygon points="1280,95 1060,720 1500,720" fill="#1b4d3e" stroke="#090e1c" stroke-width="6" />
+        <!-- Regali sotto l'albero -->
+        <g stroke="#090e1c" stroke-width="5">
+          <rect x="1028" y="732" width="102" height="92" rx="6" fill="#2e7d6b" />
+          <rect x="1114" y="750" width="136" height="108" rx="6" fill="#c0392b" />
+          <rect x="1450" y="715" width="122" height="112" rx="6" fill="#7d3c98" />
+        </g>
+        <text x="800" y="450" text-anchor="middle" fill="#fde68a" font-family="Poiret One, cursive" font-size="34" letter-spacing="3" opacity="0.85">
+          Trova e tocca i regali sotto l'albero
+        </text>
+      </svg>
+
+      <!-- Immagine reale di Natale & Compleanno -->
+      <img
+        id="real-gifts-img"
+        alt="Salotto di Natale e Compleanno con albero e regali"
+        class="hidden absolute inset-0 w-full h-full object-cover z-[5]"
+      />
+
+      <!-- Overlay SVG 1600x900: SOLO i regali sotto l'albero sono cliccabili -->
+      <svg id="gifts-overlay" viewBox="0 0 1600 900" class="absolute inset-0 w-full h-full z-20" preserveAspectRatio="xMidYMid slice">
+        <g
+          id="gifts-hotspot"
+          role="button"
+          tabindex="0"
+          aria-label="Apri i regali sotto l'albero"
+          onclick="enterFromGifts()"
+          onkeydown="if(event.key==='Enter'||event.key===' ')enterFromGifts()"
+        >
+          <!-- Area cliccabile sagomata esattamente sui regali in basso a destra -->
+          <polygon
+            class="gifts-hit-area"
+            points="1015,725 1105,702 1245,728 1395,710 1510,685 1585,712 1585,882 1465,885 1295,890 1100,884 1015,840"
+          />
+
+          <!-- Scintille discrete sui regali -->
+          <g class="gift-sparkle" transform="translate(1182, 742)">
+            <path d="M0,-14 L3.5,-3.5 L14,0 L3.5,3.5 L0,14 L-3.5,3.5 L-14,0 L-3.5,-3.5 Z" fill="#fef08a" />
+          </g>
+          <g class="gift-sparkle" style="animation-delay: 0.8s;" transform="translate(1506, 706)">
+            <path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z" fill="#fef08a" />
+          </g>
+          <g class="gift-sparkle" style="animation-delay: 1.5s;" transform="translate(1078, 722)">
+            <path d="M0,-10 L2.5,-2.5 L10,0 L2.5,2.5 L0,10 L-2.5,2.5 L-10,0 L-2.5,-2.5 Z" fill="#fde68a" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
   <!-- SCHERMATA DI INTRODUZIONE A VETRATA                                 -->
   <!-- =================================================================== -->
   <div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
-    <div class="stained-arch-panel w-full max-w-2xl px-6 sm:px-12 pt-8 sm:pt-11 pb-8 sm:pb-10 text-center">
-      <div class="light-sheen-layer"></div>
+    <!-- Barra discreta visibile solo in anteprima se lo sfondo intro non viene trovato in automatico -->
+    <div id="intro-upload-bar" class="hidden mb-3 px-3.5 py-2 rounded-full bg-slate-950/85 border border-amber-200/30 backdrop-blur-md flex items-center gap-3 text-xs text-amber-100/90">
+      <span>Anteprima: carica lo sfondo vetrata Art Déco</span>
+      <label class="px-3 py-1 rounded-full bg-amber-400/20 hover:bg-amber-400/35 border border-amber-200/45 text-amber-50 font-medium cursor-pointer transition">
+        Carica sfondo
+        <input id="intro-asset-input" type="file" accept="image/*" class="hidden" />
+      </label>
+    </div>
 
-      <!-- Rosone lunare a vetrata -->
-      <div class="relative z-10 flex justify-center mb-4 sm:mb-5">
+    <div id="intro-card" class="stained-arch-panel w-full max-w-2xl px-7 sm:px-14 pt-8 sm:pt-11 pb-8 sm:pb-10 text-center">
+      <!-- Immagine vetrata Art Déco reale come sfondo -->
+      <img
+        id="real-intro-img"
+        alt="Vetrata Art Déco lunare"
+        class="hidden absolute inset-0 w-full h-full object-cover object-top z-0 pointer-events-none"
+      />
+      <!-- Leggero velo centrale per garantire la leggibilità dei testi sulle stelle -->
+      <div
+        id="intro-readability-veil"
+        class="hidden absolute inset-0 z-[1] pointer-events-none"
+        style="background: radial-gradient(ellipse 68% 48% at 50% 56%, rgba(5, 10, 24, 0.72) 0%, rgba(5, 10, 24, 0.32) 64%, rgba(5, 10, 24, 0.05) 100%);"
+      ></div>
+      <div class="light-sheen-layer z-[2]"></div>
+
+      <!-- Rosone lunare a vetrata (visibile solo come fallback se non è caricata la nuova immagine) -->
+      <div id="intro-fallback-rosette" class="relative z-10 flex justify-center mb-4 sm:mb-5">
         <svg viewBox="0 0 140 140" class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-[0_0_24px_rgba(246,211,139,0.45)]" aria-hidden="true">
           <defs>
             <radialGradient id="roseMoonGrad" cx="45%" cy="42%" r="58%">
@@ -429,13 +681,13 @@
         </svg>
       </div>
 
-      <h1 id="intro-title" class="relative z-10 font-serif-title text-2xl sm:text-4xl text-amber-50 tracking-wide mb-4 sm:mb-5">
+      <h1 id="intro-title" class="relative z-10 font-serif-title text-3xl sm:text-5xl text-amber-50 uppercase mb-4 sm:mb-5">
         Tre sfaccettature della Topa
       </h1>
 
-      <div class="relative z-10 w-24 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+      <div class="intro-divider relative z-10 w-24 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
 
-      <div class="relative z-10 space-y-3 sm:space-y-3.5 font-poetic text-[17px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6 sm:mb-7">
+      <div class="intro-copy relative z-10 space-y-2.5 sm:space-y-3 font-poetic text-[18px] sm:text-[22px] text-slate-100/95 leading-relaxed mb-6 sm:mb-8">
         <p>
           La Luna non cambia mai davvero: resta sempre lo stesso corpo celeste, anche quando nel cielo sembra trasformarsi.
         </p>
@@ -444,7 +696,7 @@
         </p>
       </div>
 
-      <div class="relative z-10">
+      <div class="relative z-10 pt-1">
         <button type="button" onclick="closeIntro()" class="gem-button">
           <span>✦</span>
           <span>Scopri te stessa</span>
@@ -567,11 +819,11 @@
           </g>
           <g id="ray-check-0" class="opacity-0 transition-opacity duration-300" transform="translate(742, 46)">
             <circle r="14" fill="#090e1c" stroke="#fde68a" stroke-width="2" />
-            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Inter, sans-serif">✓</text>
+            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Josefin Sans, sans-serif">✓</text>
           </g>
           <g class="ray-tooltip" transform="translate(690, 124)">
-            <rect x="-82" y="-16" width="164" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#7dd3fc" stroke-width="1.5" />
-            <text text-anchor="middle" y="4" fill="#e0f2fe" font-size="13" font-family="Cinzel, serif" letter-spacing="1.4">LUNA CRESCENTE</text>
+            <rect x="-86" y="-16" width="172" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#7dd3fc" stroke-width="1.5" />
+            <text text-anchor="middle" y="4" fill="#e0f2fe" font-size="14" font-family="Poiret One, cursive" letter-spacing="2">LUNA CRESCENTE</text>
           </g>
         </g>
 
@@ -593,11 +845,11 @@
           </g>
           <g id="ray-check-1" class="opacity-0 transition-opacity duration-300" transform="translate(1168, 200)">
             <circle r="14" fill="#090e1c" stroke="#fde68a" stroke-width="2" />
-            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Inter, sans-serif">✓</text>
+            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Josefin Sans, sans-serif">✓</text>
           </g>
           <g class="ray-tooltip" transform="translate(1118, 276)">
-            <rect x="-68" y="-16" width="136" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#d8b4fe" stroke-width="1.5" />
-            <text text-anchor="middle" y="4" fill="#f3e8ff" font-size="13" font-family="Cinzel, serif" letter-spacing="1.4">LUNA NUOVA</text>
+            <rect x="-72" y="-16" width="144" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#d8b4fe" stroke-width="1.5" />
+            <text text-anchor="middle" y="4" fill="#f3e8ff" font-size="14" font-family="Poiret One, cursive" letter-spacing="2">LUNA NUOVA</text>
           </g>
         </g>
 
@@ -619,11 +871,11 @@
           </g>
           <g id="ray-check-2" class="opacity-0 transition-opacity duration-300" transform="translate(1108, 38)">
             <circle r="14" fill="#090e1c" stroke="#fde68a" stroke-width="2" />
-            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Inter, sans-serif">✓</text>
+            <text text-anchor="middle" y="5" fill="#fde68a" font-size="14" font-family="Josefin Sans, sans-serif">✓</text>
           </g>
           <g class="ray-tooltip" transform="translate(1056, 108)">
-            <rect x="-66" y="-16" width="132" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#fda4af" stroke-width="1.5" />
-            <text text-anchor="middle" y="4" fill="#ffe4e6" font-size="13" font-family="Cinzel, serif" letter-spacing="1.4">LUNA PIENA</text>
+            <rect x="-70" y="-16" width="140" height="30" rx="15" fill="rgba(9, 14, 28, 0.88)" stroke="#fda4af" stroke-width="1.5" />
+            <text text-anchor="middle" y="4" fill="#ffe4e6" font-size="14" font-family="Poiret One, cursive" letter-spacing="2">LUNA PIENA</text>
           </g>
         </g>
 
@@ -638,8 +890,8 @@
         >
           <ellipse class="mouse-aura" cx="634" cy="680" rx="108" ry="122" fill="rgba(253, 224, 71, 0.16)" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="7 7" />
           <g transform="translate(634, 536)">
-            <rect x="-92" y="-18" width="184" height="34" rx="17" fill="rgba(9, 14, 28, 0.9)" stroke="#fde68a" stroke-width="1.6" />
-            <text text-anchor="middle" y="4" fill="#fef3c7" font-size="13.5" font-family="Cinzel, serif" letter-spacing="1.2">✦ TOCCA IL TOPOLINO ✦</text>
+            <rect x="-98" y="-18" width="196" height="34" rx="17" fill="rgba(9, 14, 28, 0.9)" stroke="#fde68a" stroke-width="1.6" />
+            <text text-anchor="middle" y="4" fill="#fef3c7" font-size="14.5" font-family="Poiret One, cursive" letter-spacing="1.8">✦ TOCCA IL TOPOLINO ✦</text>
           </g>
         </g>
       </svg>
@@ -804,46 +1056,23 @@
   </div>
 
   <!-- =================================================================== -->
-  <!-- MODALE PENSIERO FINALE DOPO L'INCONTRO SULLA LUNA                   -->
+  <!-- MUSICA DI SOTTOFONDO: TALKING TO THE MOON - BRUNO MARS              -->
   <!-- =================================================================== -->
-  <div id="final-modal" class="modal-backdrop" style="z-index: 60;" role="dialog" aria-modal="true" aria-labelledby="final-modal-title">
-    <div class="modal-card stained-arch-panel w-full max-w-lg px-6 sm:px-9 pt-8 pb-7 text-center">
-      <div class="light-sheen-layer"></div>
-
-      <div class="relative z-10 text-3xl mb-3">🌕✨</div>
-      <h3 id="final-modal-title" class="relative z-10 font-serif-title text-2xl sm:text-3xl text-amber-50 tracking-wide mb-4">
-        Un'Unica Meravigliosa Luna
-      </h3>
-
-      <div class="relative z-10 w-20 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
-
-      <div class="relative z-10 space-y-3.5 font-poetic text-[18px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6">
-        <p>
-          Che tu sia profondità che sa sempre sorprendere, rigore che costruisce passo dopo passo restando un punto fermo per chi ti è accanto, o il fuoco e il magnetismo naturale di quella Donna meravigliosa che sei, ogni tua sfaccettatura appartiene allo stesso cielo.
-        </p>
-        <p class="italic text-amber-100">
-          E per raggiungerti, attraverserei ogni volta lo spazio intero.
-        </p>
-      </div>
-
-      <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
-        <button
-          type="button"
-          onclick="replayLunarVoyage()"
-          class="px-4 py-2.5 rounded-full border border-amber-200/45 bg-amber-300/15 hover:bg-amber-300/25 text-xs sm:text-sm text-amber-100 font-medium transition"
-        >
-          ✦ Rivedi il viaggio
-        </button>
-        <button
-          type="button"
-          onclick="closeFinalModal()"
-          class="px-4 py-2.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 text-xs sm:text-sm text-slate-100 transition"
-        >
-          Torna alla vetrata
-        </button>
-      </div>
-    </div>
-  </div>
+  <audio id="bg-music-audio" loop preload="auto" aria-hidden="true"></audio>
+  <div
+    id="yt-music-host"
+    style="position:fixed;width:1px;height:1px;opacity:0.001;pointer-events:none;bottom:0;left:0;overflow:hidden;"
+    aria-hidden="true"
+  ></div>
+  <button
+    id="music-toggle-btn"
+    type="button"
+    onclick="toggleBackgroundMusic()"
+    aria-label="Attiva o metti in pausa la musica di sottofondo"
+  >
+    <span class="music-note-icon" aria-hidden="true">♪</span>
+    <span id="music-toggle-label">Musica</span>
+  </button>
 
   <script>
     /* =====================================================================
@@ -881,7 +1110,7 @@
         ringStyle: 'background: rgba(251, 113, 133, 0.18); border-color: rgba(253, 164, 175, 0.65); color: #ffe4e6;',
         paragraphs: [
           'Quando la Luna è piena non trattiene nulla: sprigiona tutta la sua luce e muove gli oceani. È così che vivi ciò che ami — con entusiasmo vero, calore e un’intensità che si accende.',
-          'Questo dono è per il fuoco che porti dentro e quella Donna che sei che a volte, forse perchè ti dedichi meno tempo di quello che dovresti, ti dimentichi quale magnetismo naturale emana a cui è impossibile resistere.'
+          'Anche solo per te stessa, questo dono è per il fuoco che porti dentro e quella Donna che sei che a volte, forse perchè ti dedichi meno tempo di quello che dovresti, ti dimentichi quale magnetismo naturale emana a cui è impossibile resistere.'
         ],
         quote: '«Luce piena che non chiede permesso, e trasforma ogni notte in una meraviglia.»'
       }
@@ -895,9 +1124,195 @@
     let currentModalIndex = 1;
     let mouseUnlocked = false;
 
+    function enterFromGifts() {
+      const gate = document.getElementById('gifts-gate-overlay');
+      if (gate) gate.classList.add('hidden-gate');
+      startBackgroundMusic();
+    }
+
     function closeIntro() {
       const intro = document.getElementById('intro-overlay');
       if (intro) intro.classList.add('hidden-intro');
+      if (!musicState.userPaused && !musicState.isPlaying) {
+        startBackgroundMusic();
+      }
+    }
+
+    /* =====================================================================
+     * 1B. GESTIONE MUSICA DI SOTTOFONDO (TALKING TO THE MOON - BRUNO MARS)
+     * Priorità 1: MP3 locale nella cartella (es. talking_to_the_moon.mp3)
+     * Priorità 2: Video ufficiale YouTube (Bruno Mars - fXw0jcYbqdo) in loop
+     * ===================================================================== */
+    const YT_VIDEO_ID = 'fXw0jcYbqdo';
+    const LOCAL_AUDIO_CANDIDATES = [
+      'talking_to_the_moon.mp3',
+      'Talking to the Moon.mp3',
+      'Talking To The Moon.mp3',
+      'bruno_mars_talking_to_the_moon.mp3',
+      'musica.mp3'
+    ];
+
+    const musicState = {
+      mode: 'none', // 'mp3' | 'youtube' | 'none'
+      isPlaying: false,
+      userPaused: false,
+      wantPlay: false,
+      ytPlayer: null,
+      ytReady: false
+    };
+
+    function updateMusicButtonUi() {
+      const btn = document.getElementById('music-toggle-btn');
+      const label = document.getElementById('music-toggle-label');
+      if (!btn || !label) return;
+      btn.classList.toggle('playing', musicState.isPlaying);
+      label.textContent = musicState.isPlaying ? 'In pausa' : 'Musica';
+    }
+
+    function fadeInHtmlAudio(audioEl, targetVol = 0.55) {
+      audioEl.volume = 0.04;
+      const step = () => {
+        if (!musicState.isPlaying || audioEl.paused) return;
+        audioEl.volume = Math.min(targetVol, audioEl.volume + 0.04);
+        if (audioEl.volume < targetVol) {
+          setTimeout(step, 120);
+        }
+      };
+      setTimeout(step, 120);
+    }
+
+    async function probeLocalAudio() {
+      const audioEl = document.getElementById('bg-music-audio');
+      if (!audioEl) return false;
+      for (const candidate of LOCAL_AUDIO_CANDIDATES) {
+        try {
+          const res = await fetch(encodeURI(candidate), { method: 'HEAD' });
+          if (res.ok) {
+            audioEl.src = encodeURI(candidate);
+            musicState.mode = 'mp3';
+            return true;
+          }
+        } catch (_) {
+          // Continua a provare il candidato successivo
+        }
+      }
+      return false;
+    }
+
+    function initYouTubeFallbackPlayer() {
+      if (window.YT && window.YT.Player) {
+        createYouTubePlayer();
+        return;
+      }
+      window.onYouTubeIframeAPIReady = function () {
+        createYouTubePlayer();
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+
+    function createYouTubePlayer() {
+      try {
+        if (musicState.ytPlayer || musicState.mode === 'mp3') return;
+        musicState.ytPlayer = new YT.Player('yt-music-host', {
+          height: '1',
+          width: '1',
+          videoId: YT_VIDEO_ID,
+          playerVars: {
+            autoplay: 0,
+            controls: 0,
+            loop: 1,
+            playlist: YT_VIDEO_ID,
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1
+          },
+          events: {
+            onReady: (event) => {
+              musicState.ytReady = true;
+              if (musicState.mode !== 'mp3') {
+                musicState.mode = 'youtube';
+              }
+              event.target.setVolume(65);
+              if (musicState.wantPlay && !musicState.userPaused) {
+                event.target.playVideo();
+              }
+            },
+            onStateChange: (event) => {
+              if (event.data === YT.PlayerState.PLAYING) {
+                musicState.isPlaying = true;
+                updateMusicButtonUi();
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                musicState.isPlaying = false;
+                updateMusicButtonUi();
+              } else if (event.data === YT.PlayerState.ENDED) {
+                event.target.playVideo();
+              }
+            }
+          }
+        });
+      } catch (_) {
+        // Fallback silenzioso in caso di restrizioni iframe
+      }
+    }
+
+    function startBackgroundMusic() {
+      musicState.wantPlay = true;
+      musicState.userPaused = false;
+      const audioEl = document.getElementById('bg-music-audio');
+
+      if (musicState.mode === 'mp3' && audioEl) {
+        audioEl.play().then(() => {
+          musicState.isPlaying = true;
+          fadeInHtmlAudio(audioEl);
+          updateMusicButtonUi();
+        }).catch(() => {});
+        return;
+      }
+
+      if (musicState.ytReady && musicState.ytPlayer) {
+        try {
+          musicState.ytPlayer.unMute();
+          musicState.ytPlayer.setVolume(65);
+          musicState.ytPlayer.playVideo();
+          musicState.isPlaying = true;
+          updateMusicButtonUi();
+        } catch (_) {}
+      }
+    }
+
+    function pauseBackgroundMusic() {
+      musicState.wantPlay = false;
+      musicState.userPaused = true;
+      const audioEl = document.getElementById('bg-music-audio');
+
+      if (musicState.mode === 'mp3' && audioEl) {
+        audioEl.pause();
+      } else if (musicState.ytReady && musicState.ytPlayer) {
+        try {
+          musicState.ytPlayer.pauseVideo();
+        } catch (_) {}
+      }
+      musicState.isPlaying = false;
+      updateMusicButtonUi();
+    }
+
+    function toggleBackgroundMusic() {
+      if (musicState.isPlaying) {
+        pauseBackgroundMusic();
+      } else {
+        startBackgroundMusic();
+      }
+    }
+
+    async function initMusicSystem() {
+      const hasLocal = await probeLocalAudio();
+      if (!hasLocal) {
+        initYouTubeFallbackPlayer();
+      }
+      updateMusicButtonUi();
     }
 
     function openIntro() {
@@ -984,6 +1399,8 @@
      * 3. GESTIONE E SCONTORNO AUTOMATICO DEI 6 ASSET
      * ===================================================================== */
     const ASSETS = {
+      giftsBg: null,
+      introBg: null,
       seaBg: null,
       spaceBg: null,
       moonBg: null,
@@ -993,6 +1410,20 @@
     };
 
     const ASSET_CANDIDATES = {
+      giftsBg: [
+        'Gemini_Generated_Image_u6jzltu6jzltu6jz.jpeg',
+        '0_natale.jpeg',
+        '0_natale.jpg',
+        'natale_compleanno.jpeg',
+        'natale_compleanno.jpg'
+      ],
+      introBg: [
+        'Gemini_Generated_Image_y6tfl9y6tfl9y6tf.jpeg',
+        '0_intro.jpeg',
+        '0_intro.jpg',
+        'intro_sfondo.jpeg',
+        'intro_sfondo.jpg'
+      ],
       seaBg: [
         'Gemini_Generated_Image_nbdquynbdquynbdq.jpeg',
         '1_mare.jpg',
@@ -1146,6 +1577,36 @@
       }
     }
 
+    function applyGiftsBackground(img) {
+      ASSETS.giftsBg = img;
+      const realImg = document.getElementById('real-gifts-img');
+      const fallbackSvg = document.getElementById('fallback-gifts-scene');
+      if (realImg) {
+        realImg.src = img.src;
+        realImg.classList.remove('hidden');
+      }
+      if (fallbackSvg) {
+        fallbackSvg.classList.add('opacity-0');
+      }
+    }
+
+    function applyIntroBackground(img) {
+      ASSETS.introBg = img;
+      const realImg = document.getElementById('real-intro-img');
+      const veil = document.getElementById('intro-readability-veil');
+      const card = document.getElementById('intro-card');
+      if (realImg) {
+        realImg.src = img.src;
+        realImg.classList.remove('hidden');
+      }
+      if (veil) {
+        veil.classList.remove('hidden');
+      }
+      if (card) {
+        card.classList.add('has-custom-bg');
+      }
+    }
+
     function applySeaBackground(img) {
       ASSETS.seaBg = img;
       const realImg = document.getElementById('real-artwork-img');
@@ -1172,7 +1633,16 @@
     function refreshUploadUi() {
       const bar = document.getElementById('asset-upload-bar');
       const status = document.getElementById('upload-status-text');
-      const loadedCount = Object.values(ASSETS).filter(Boolean).length;
+      const giftsBar = document.getElementById('gifts-upload-bar');
+      const introBar = document.getElementById('intro-upload-bar');
+      if (giftsBar) {
+        giftsBar.classList.toggle('hidden', Boolean(ASSETS.giftsBg));
+      }
+      if (introBar) {
+        introBar.classList.toggle('hidden', Boolean(ASSETS.introBg));
+      }
+      const mainAssets = [ASSETS.seaBg, ASSETS.beachMouse, ASSETS.spaceBg, ASSETS.flyMouse, ASSETS.moonBg, ASSETS.couple];
+      const loadedCount = mainAssets.filter(Boolean).length;
       if (loadedCount === 6) {
         if (bar) bar.classList.add('hidden');
       } else {
@@ -1182,7 +1652,9 @@
     }
 
     async function autoLoadAllAssets() {
-      const [seaBg, beachMouse, spaceBg, flyMouse, moonBg, couple] = await Promise.all([
+      const [giftsBg, introBg, seaBg, beachMouse, spaceBg, flyMouse, moonBg, couple] = await Promise.all([
+        loadFirstAvailable(ASSET_CANDIDATES.giftsBg),
+        loadFirstAvailable(ASSET_CANDIDATES.introBg),
         loadFirstAvailable(ASSET_CANDIDATES.seaBg),
         loadFirstAvailable(ASSET_CANDIDATES.beachMouse),
         loadFirstAvailable(ASSET_CANDIDATES.spaceBg),
@@ -1191,6 +1663,8 @@
         loadFirstAvailable(ASSET_CANDIDATES.couple)
       ]);
 
+      if (giftsBg) applyGiftsBackground(giftsBg);
+      if (introBg) applyIntroBackground(introBg);
       if (seaBg) applySeaBackground(seaBg);
       if (beachMouse) applyBeachMouse(beachMouse);
       if (spaceBg) ASSETS.spaceBg = spaceBg;
@@ -1205,7 +1679,11 @@
       const name = file.name.toLowerCase();
       const url = URL.createObjectURL(file);
       loadImageElement(url).then((img) => {
-        if (name.includes('nbdquy') && name.includes('(1)')) {
+        if (name.includes('u6jzlt') || name.includes('natale') || name.includes('compleanno') || name.includes('regali')) {
+          applyGiftsBackground(img);
+        } else if (name.includes('y6tfl9') || name.includes('intro')) {
+          applyIntroBackground(img);
+        } else if (name.includes('nbdquy') && name.includes('(1)')) {
           applyBeachMouse(img);
         } else if (name.includes('nbdquy') || name.includes('mare') || name.includes('ap2dm4') || name.includes('7f31b5')) {
           applySeaBackground(img);
@@ -1606,6 +2084,62 @@
       });
     }
 
+    const giftsInput = document.getElementById('gifts-asset-input');
+    if (giftsInput) {
+      giftsInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        loadImageElement(url).then((img) => {
+          applyGiftsBackground(img);
+          refreshUploadUi();
+        }).catch(() => {});
+      });
+    }
+
+    const giftsStage = document.getElementById('gifts-stage');
+    if (giftsStage) {
+      giftsStage.addEventListener('dragover', (e) => e.preventDefault());
+      giftsStage.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        loadImageElement(url).then((img) => {
+          applyGiftsBackground(img);
+          refreshUploadUi();
+        }).catch(() => {});
+      });
+    }
+
+    const introInput = document.getElementById('intro-asset-input');
+    if (introInput) {
+      introInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        loadImageElement(url).then((img) => {
+          applyIntroBackground(img);
+          refreshUploadUi();
+        }).catch(() => {});
+      });
+    }
+
+    const introCard = document.getElementById('intro-card');
+    if (introCard) {
+      introCard.addEventListener('dragover', (e) => e.preventDefault());
+      introCard.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const file = e.dataTransfer?.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        loadImageElement(url).then((img) => {
+          applyIntroBackground(img);
+          refreshUploadUi();
+        }).catch(() => {});
+      });
+    }
+
     // Supporto drag & drop dei 6 file nell'anteprima
     const stage = document.getElementById('artwork-stage');
     if (stage) {
@@ -1618,6 +2152,7 @@
 
     window.onload = function () {
       autoLoadAllAssets();
+      initMusicSystem();
     };
   </script>
 </body>
