@@ -1,418 +1,2374 @@
-<!-- ... existing code ... -->
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#060b16" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Le Tre Fasi della Tua Luna</title>
-<!-- ... existing code ... -->
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      min-height: 100dvh;
-      background:
-        radial-gradient(circle at 50% 6%, rgba(19, 44, 78, 0.92) 0%, rgba(9, 18, 34, 0.98) 54%, #040812 100%);
-      color: #e2e8f0;
-      font-family: 'Inter', sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior-y: none;
-    }
+  <!DOCTYPE html>
+  <html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#060b16" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Le Tre Fasi della Tua Luna</title>
 
-    button,
-    label,
-    .ray-hotspot,
-    #mouse-hotspot {
-      touch-action: manipulation;
-    }
-<!-- ... existing code ... -->
-    @media (max-width: 640px) {
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cinzel, Cormorant Garamond e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --lead-dark: #060913;
+        --lead-edge: #1e293b;
+        --gold-soft: #ebd094;
+        --gold-bright: #f8e5b4;
+        --blue-glow: #38bdf8;
+        --violet-glow: #c084fc;
+        --red-glow: #fb7185;
+      }
+
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        min-height: 100dvh;
+        background:
+          radial-gradient(circle at 50% 6%, rgba(19, 44, 78, 0.92) 0%, rgba(9, 18, 34, 0.98) 54%, #040812 100%);
+        color: #e2e8f0;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+        overscroll-behavior-y: none;
+      }
+
+      button,
+      label,
+      .ray-hotspot,
+      #mouse-hotspot {
+        touch-action: manipulation;
+      }
+
+      .font-serif-title {
+        font-family: 'Cinzel', serif;
+      }
+
+      .font-poetic {
+        font-family: 'Cormorant Garamond', serif;
+      }
+
+      /* Sfondo mosaico a vetrata notturna */
+      #stained-backdrop {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      /* Cornice vetrata principale */
+      .stained-frame {
+        position: relative;
+        border-radius: 20px;
+        border: 3px solid #0a0f1d;
+        box-shadow:
+          0 0 0 1px rgba(235, 208, 148, 0.35),
+          0 24px 70px rgba(0, 0, 0, 0.78),
+          0 0 42px rgba(56, 189, 248, 0.14);
+        overflow: hidden;
+        background: #060b16;
+      }
+
+      /* Pannello ad arco stile vetrata cattedrale */
       .stained-arch-panel {
-        border-radius: 92px 92px 22px 22px;
+        position: relative;
+        border-radius: 140px 140px 26px 26px;
+        border: 3px solid #090e1c;
+        background:
+          radial-gradient(circle at 50% 14%, rgba(235, 208, 148, 0.18) 0%, rgba(15, 28, 56, 0.92) 48%, rgba(7, 13, 28, 0.97) 100%);
+        box-shadow:
+          0 0 0 1px rgba(235, 208, 148, 0.38),
+          inset 0 0 38px rgba(235, 208, 148, 0.09),
+          0 28px 80px rgba(0, 0, 0, 0.85);
+        overflow: hidden;
       }
-    }
 
-    /* Su dispositivi touch evita che i tooltip hover restino bloccati dopo il tap */
-    @media (hover: none) {
-      .ray-hotspot:hover .ray-tooltip {
+      @media (max-width: 640px) {
+        .stained-arch-panel {
+          border-radius: 86px 86px 22px 22px;
+        }
+      }
+
+      /* Riflesso di luce che attraversa la vetrata */
+      .light-sheen-layer {
+        position: absolute;
+        inset: -40%;
+        background: linear-gradient(
+          118deg,
+          transparent 38%,
+          rgba(255, 246, 219, 0.07) 48%,
+          rgba(255, 246, 219, 0.13) 50%,
+          rgba(255, 246, 219, 0.05) 52%,
+          transparent 62%
+        );
+        transform: translateX(-45%);
+        animation: sheenSweep 9s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      @keyframes sheenSweep {
+        0%, 100% {
+          transform: translateX(-45%);
+        }
+        50% {
+          transform: translateX(45%);
+        }
+      }
+
+      /* Pulsante gemma a vetrata */
+      .gem-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.85rem 1.9rem;
+        border-radius: 9999px;
+        border: 1.5px solid rgba(235, 208, 148, 0.62);
+        background: linear-gradient(135deg, rgba(28, 58, 102, 0.92), rgba(76, 36, 98, 0.9), rgba(146, 40, 74, 0.88));
+        color: #fdf5df;
+        font-family: 'Cinzel', serif;
+        font-size: 0.86rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        box-shadow:
+          0 0 0 2px rgba(7, 11, 22, 0.9),
+          0 10px 28px rgba(0, 0, 0, 0.5),
+          0 0 22px rgba(235, 208, 148, 0.25);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+        cursor: pointer;
+      }
+
+      .gem-button:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+        box-shadow:
+          0 0 0 2px rgba(7, 11, 22, 0.9),
+          0 14px 32px rgba(0, 0, 0, 0.58),
+          0 0 30px rgba(235, 208, 148, 0.45);
+      }
+
+      .gem-button:active {
+        transform: scale(0.98);
+      }
+
+      /* Badge a vetrata per le 3 fasi */
+      .phase-badge {
+        position: relative;
+        border-radius: 16px;
+        border: 2px solid #090e1c;
+        background: linear-gradient(155deg, rgba(16, 29, 54, 0.92), rgba(8, 15, 31, 0.96));
+        box-shadow:
+          0 0 0 1px rgba(235, 208, 148, 0.22),
+          0 10px 24px rgba(0, 0, 0, 0.45);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        cursor: pointer;
+      }
+
+      .phase-badge:hover {
+        transform: translateY(-2px);
+      }
+
+      .phase-badge[data-phase="0"].is-active,
+      .phase-badge[data-phase="0"]:hover {
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.65), 0 0 22px rgba(56, 189, 248, 0.26);
+      }
+
+      .phase-badge[data-phase="1"].is-active,
+      .phase-badge[data-phase="1"]:hover {
+        box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.65), 0 0 22px rgba(192, 132, 252, 0.26);
+      }
+
+      .phase-badge[data-phase="2"].is-active,
+      .phase-badge[data-phase="2"]:hover {
+        box-shadow: 0 0 0 1px rgba(251, 113, 133, 0.65), 0 0 22px rgba(251, 113, 133, 0.26);
+      }
+
+      /* Raggi interattivi nell'overlay SVG */
+      .ray-hotspot {
+        cursor: pointer;
+        outline: none;
+      }
+
+      .ray-polygon {
+        fill: transparent;
+        stroke: transparent;
+        stroke-width: 2;
+        transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+      }
+
+      .ray-hotspot[data-ray="blue"]:hover .ray-polygon,
+      .ray-hotspot[data-ray="blue"].is-highlighted .ray-polygon {
+        fill: rgba(56, 189, 248, 0.24);
+        stroke: rgba(186, 230, 253, 0.85);
+        filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.8));
+      }
+
+      .ray-hotspot[data-ray="violet"]:hover .ray-polygon,
+      .ray-hotspot[data-ray="violet"].is-highlighted .ray-polygon {
+        fill: rgba(192, 132, 252, 0.26);
+        stroke: rgba(243, 232, 255, 0.85);
+        filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.82));
+      }
+
+      .ray-hotspot[data-ray="red"]:hover .ray-polygon,
+      .ray-hotspot[data-ray="red"].is-highlighted .ray-polygon {
+        fill: rgba(251, 113, 133, 0.25);
+        stroke: rgba(255, 228, 230, 0.85);
+        filter: drop-shadow(0 0 14px rgba(251, 113, 133, 0.82));
+      }
+
+      .ray-star {
+        animation: starPulse 2.8s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes starPulse {
+        0%, 100% {
+          transform: scale(0.92);
+          opacity: 0.78;
+        }
+        50% {
+          transform: scale(1.16);
+          opacity: 1;
+        }
+      }
+
+      .ray-tooltip {
         opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
       }
-    }
-<!-- ... existing code ... -->
-    #finale-controls {
-      position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
-      z-index: 52;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
 
-    #finale-controls.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
+      .ray-hotspot:hover .ray-tooltip,
+      .ray-hotspot:focus-visible .ray-tooltip {
+        opacity: 1;
+      }
 
-    #finale-caption {
-      position: fixed;
-      left: 50%;
-      bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
-      transform: translateX(-50%) translateY(10px);
-      z-index: 52;
-      opacity: 0;
-      pointer-events: none;
-      width: max-content;
-      max-width: calc(100vw - 24px);
-      transition: opacity 0.55s ease, transform 0.55s ease;
-    }
-<!-- ... existing code ... -->
-        <!-- LUNA CRESCENTE (in alto a sinistra della Luna) -->
-        <g
-          id="ray-group-0"
-          class="ray-hotspot"
-          data-ray="blue"
-          role="button"
-          tabindex="0"
-          aria-label="Luna Crescente: Professionalità ed affidabilità"
-          onclick="openDedication(0)"
-          onkeydown="handleRayKeydown(event, 0)"
-        >
-          <polygon
-            class="ray-polygon"
-            points="855,155 572,102 580,0 772,0 855,108"
-          />
-          <!-- Area touch estesa per smartphone -->
-          <circle cx="725" cy="92" r="58" fill="transparent" />
-          <g id="ray-guide-0">
-<!-- ... existing code ... -->
-        <!-- LUNA PIENA (in alto a destra della Luna) -->
-        <g
-          id="ray-group-2"
-          class="ray-hotspot"
-          data-ray="red"
-          role="button"
-          tabindex="0"
-          aria-label="Luna Piena: Appassionata e passionale"
-          onclick="openDedication(2)"
-          onkeydown="handleRayKeydown(event, 2)"
-        >
-          <polygon
-            class="ray-polygon"
-            points="965,94 1018,0 1148,0 1002,120"
-          />
-          <!-- Area touch estesa per smartphone -->
-          <circle cx="1035" cy="52" r="58" fill="transparent" />
-          <g id="ray-guide-2">
-<!-- ... existing code ... -->
-        <!-- LUNA NUOVA (a destra/basso-destra della Luna) -->
-        <g
-          id="ray-group-1"
-          class="ray-hotspot"
-          data-ray="violet"
-          role="button"
-          tabindex="0"
-          aria-label="Luna Nuova: Introspettiva ed inaspettata"
-          onclick="openDedication(1)"
-          onkeydown="handleRayKeydown(event, 1)"
-        >
-          <polygon
-            class="ray-polygon"
-            points="1008,184 1172,212 1146,262 1005,216"
-          />
-          <!-- Area touch estesa per smartphone -->
-          <circle cx="1088" cy="222" r="58" fill="transparent" />
-          <g id="ray-guide-1">
-<!-- ... existing code ... -->
-    <!-- PANNELLO CENTRALE AD ARCO / MEDAGLIONE A VETRATA -->
-    <div class="overlay-panel stained-arch-panel relative z-10 w-full max-w-[600px] px-5 sm:px-11 pt-6 sm:pt-11 pb-7 sm:pb-10 text-center my-auto">
-      <!-- Riflesso luminoso animato sul vetro -->
-      <div class="light-sheen-layer"></div>
-<!-- ... existing code ... -->
-      <!-- ROSONE LUNARE A VETRATA IN ALTO NELL'ARCO -->
-      <div class="relative z-10 flex justify-center mb-3 sm:mb-4">
-        <svg class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_24px_rgba(235,208,148,0.45)]" viewBox="0 0 140 140" aria-hidden="true">
-<!-- ... existing code ... -->
-        <div class="space-y-3 sm:space-y-3.5 font-poetic text-[17px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6 sm:mb-7">
+      @media (hover: none) {
+        .ray-hotspot:hover .ray-tooltip {
+          opacity: 0;
+        }
+      }
+
+      /* Hotspot del topolino sulla spiaggia */
+      #mouse-hotspot {
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.7s ease;
+        cursor: pointer;
+      }
+
+      #mouse-hotspot.is-unlocked {
+        pointer-events: auto;
+        opacity: 1;
+      }
+
+      .mouse-aura {
+        animation: auraBreathe 2.6s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes auraBreathe {
+        0%, 100% {
+          transform: scale(0.94);
+          opacity: 0.65;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+      }
+
+      .float-heart {
+        animation: floatHeart 2.4s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+
+      @keyframes floatHeart {
+        0%, 100% {
+          transform: translateY(0) scale(0.95);
+          opacity: 0.85;
+        }
+        50% {
+          transform: translateY(-9px) scale(1.12);
+          opacity: 1;
+        }
+      }
+
+      /* Overlay e modali */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+        background: rgba(3, 7, 16, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+        overflow-y: auto;
+      }
+
+      .modal-backdrop.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal-card {
+        transform: translateY(16px) scale(0.97);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .modal-backdrop.is-open .modal-card {
+        transform: translateY(0) scale(1);
+      }
+
+      /* Intro full-screen a vetrata */
+      #intro-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 45;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
+        background: radial-gradient(circle at 50% 15%, rgba(16, 35, 68, 0.95) 0%, rgba(5, 9, 20, 0.98) 72%);
+        overflow-y: auto;
+        transition: opacity 0.65s ease, visibility 0.65s ease;
+      }
+
+      #intro-overlay.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      /* Canvas full-screen dell'animazione finale */
+      #finale-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100dvh;
+        z-index: 50;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.45s ease;
+      }
+
+      #finale-canvas.active {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      #finale-controls {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        z-index: 52;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+      }
+
+      #finale-controls.active {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      #finale-caption {
+        position: fixed;
+        left: 50%;
+        bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+        transform: translateX(-50%) translateY(10px);
+        z-index: 52;
+        opacity: 0;
+        pointer-events: none;
+        width: max-content;
+        max-width: calc(100vw - 24px);
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+
+      #finale-caption.active {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Fascia poetica adagiata sul mare */
+      .sea-band {
+        background: linear-gradient(135deg, rgba(6, 13, 28, 0.78), rgba(14, 29, 54, 0.74));
+        border: 1px solid rgba(235, 208, 148, 0.32);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+
+      /* Stato drag-and-drop sulla vetrata */
+      .drop-active {
+        box-shadow:
+          0 0 0 3px rgba(235, 208, 148, 0.9),
+          0 0 40px rgba(235, 208, 148, 0.45) !important;
+      }
+    </style>
+  </head>
+
+  <body class="selection:bg-amber-200/20 selection:text-amber-100">
+    <!-- Sfondo animato a mosaico di vetro notturno -->
+    <canvas id="stained-backdrop" aria-hidden="true"></canvas>
+
+    <!-- =================================================================== -->
+    <!-- SCHERMATA DI INTRODUZIONE FULL-SCREEN A VETRATA                     -->
+    <!-- =================================================================== -->
+    <div id="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <!-- Mosaico radiale decorativo dietro al pannello -->
+      <svg
+        class="fixed inset-0 w-full h-full opacity-25 pointer-events-none"
+        viewBox="0 0 1600 900"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="introBgGlow" cx="50%" cy="22%" r="65%">
+            <stop offset="0%" stop-color="#f8e5b4" stop-opacity="0.45" />
+            <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.18" />
+            <stop offset="68%" stop-color="#9333ea" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#040812" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#introBgGlow)" />
+        <g stroke="#060a16" stroke-width="3" opacity="0.75">
+          <line x1="800" y1="180" x2="0" y2="0" />
+          <line x1="800" y1="180" x2="260" y2="0" />
+          <line x1="800" y1="180" x2="540" y2="0" />
+          <line x1="800" y1="180" x2="800" y2="0" />
+          <line x1="800" y1="180" x2="1060" y2="0" />
+          <line x1="800" y1="180" x2="1340" y2="0" />
+          <line x1="800" y1="180" x2="1600" y2="0" />
+          <line x1="800" y1="180" x2="0" y2="360" />
+          <line x1="800" y1="180" x2="1600" y2="360" />
+          <line x1="800" y1="180" x2="0" y2="760" />
+          <line x1="800" y1="180" x2="1600" y2="760" />
+          <line x1="800" y1="180" x2="360" y2="900" />
+          <line x1="800" y1="180" x2="1240" y2="900" />
+          <circle cx="800" cy="180" r="240" fill="none" />
+          <circle cx="800" cy="180" r="460" fill="none" />
+          <circle cx="800" cy="180" r="700" fill="none" />
+        </g>
+      </svg>
+
+      <!-- PANNELLO CENTRALE AD ARCO / MEDAGLIONE A VETRATA -->
+      <div class="stained-arch-panel relative z-10 w-full max-w-[600px] px-5 sm:px-11 pt-6 sm:pt-11 pb-7 sm:pb-10 text-center my-auto">
+        <div class="light-sheen-layer"></div>
+
+        <!-- Cornice interna sottile dorata -->
+        <div
+          class="pointer-events-none absolute inset-2.5 rounded-[76px_76px_16px_16px] sm:rounded-[126px_126px_20px_20px] border border-amber-200/20"
+        ></div>
+
+        <!-- ROSONE LUNARE A VETRATA IN ALTO NELL'ARCO -->
+        <div class="relative z-10 flex justify-center mb-3 sm:mb-4">
+          <svg class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_24px_rgba(235,208,148,0.45)]" viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <radialGradient id="roseMoonGrad" cx="42%" cy="38%" r="60%">
+                <stop offset="0%" stop-color="#fffdf4" />
+                <stop offset="65%" stop-color="#ebd5a7" />
+                <stop offset="100%" stop-color="#bfa16a" />
+              </radialGradient>
+            </defs>
+            <!-- Raggi colorati del rosone -->
+            <g stroke="#080d1a" stroke-width="2.2">
+              <path d="M70 70 L20 26 A64 64 0 0 1 56 8 Z" fill="#38bdf8" opacity="0.72" />
+              <path d="M70 70 L56 8 A64 64 0 0 1 84 8 Z" fill="#ebd094" opacity="0.52" />
+              <path d="M70 70 L84 8 A64 64 0 0 1 120 26 Z" fill="#fb7185" opacity="0.75" />
+              <path d="M70 70 L120 26 A64 64 0 0 1 132 70 Z" fill="#c084fc" opacity="0.72" />
+              <path d="M70 70 L132 70 A64 64 0 0 1 114 116 Z" fill="#1e3a5f" opacity="0.78" />
+              <path d="M70 70 L114 116 A64 64 0 0 1 26 116 Z" fill="#172554" opacity="0.82" />
+              <path d="M70 70 L26 116 A64 64 0 0 1 8 70 Z" fill="#1e3a5f" opacity="0.78" />
+              <path d="M70 70 L8 70 A64 64 0 0 1 20 26 Z" fill="#0284c7" opacity="0.58" />
+            </g>
+            <circle cx="70" cy="70" r="64" fill="none" stroke="#ebd094" stroke-opacity="0.55" stroke-width="1.8" />
+            <!-- Luna piena al centro -->
+            <circle cx="70" cy="70" r="28" fill="url(#roseMoonGrad)" stroke="#090e1c" stroke-width="2.6" />
+            <circle cx="62" cy="63" r="5" fill="#c8ae7b" opacity="0.45" />
+            <circle cx="78" cy="76" r="6.5" fill="#b89d6b" opacity="0.38" />
+            <circle cx="75" cy="58" r="3.2" fill="#c8ae7b" opacity="0.4" />
+          </svg>
+        </div>
+
+        <p class="relative z-10 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amber-200/80 mb-1.5">
+          Tre doni, una sola luce
+        </p>
+
+        <h1 id="intro-title" class="relative z-10 font-serif-title text-2xl sm:text-4xl text-amber-50 tracking-wide mb-4 sm:mb-5">
+          Le Tre Fasi della Tua Luna
+        </h1>
+
+        <div class="relative z-10 w-24 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+
+        <div class="relative z-10 space-y-3 sm:space-y-3.5 font-poetic text-[17px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6 sm:mb-7">
           <p>
             La Luna non cambia mai davvero: resta sempre lo stesso corpo celeste, anche quando nel cielo sembra trasformarsi.
           </p>
-<!-- ... existing code ... -->
-    const ASSET_SLOTS = [
-      {
-        key: 'beachBg',
-        label: '1. Sfondo Mare',
-        inputId: 'imgUploadBeachBg',
-        candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq.jpeg', './1_mare.jpeg', './1_mare.jpg']
-      },
-      {
-        key: 'beachMouse',
-        label: '2. Topolino Spiaggia',
-        inputId: 'imgUploadBeachMouse',
-        candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq (1).png', './2_topolino.png', './topolino_spiaggia.png']
-      },
-      {
-        key: 'spaceBg',
-        label: '3. Sfondo Spazio',
-        inputId: 'imgUploadSpaceBg',
-        candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm.jpeg', './3_spazio.jpeg', './2_spazio_sfondo.jpg']
-      },
-      {
-        key: 'flyMouse',
-        label: '4. Topolino Astronauta',
-        inputId: 'imgUploadFlyMouse',
-        candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm (1).png', './4_astronauta.png', './topolino_volo.png']
-      },
-      {
-        key: 'moonBg',
-        label: '5. Sfondo Luna',
-        inputId: 'imgUploadMoonBg',
-        candidates: ['./Gemini_Generated_Image_txecd5txecd5txec.jpeg', './5_luna.jpeg', './3_luna_sfondo.jpg']
-      },
-      {
-        key: 'coupleMouse',
-        label: '6. Coppia Abbracciata',
-        inputId: 'imgUploadCoupleMouse',
-        candidates: ['./Gemini_Generated_Image_txecd5txecd5txec (1).png', './6_coppia.png', './coppia_abbraccio.png']
-      }
-    ];
+          <p>
+            Allo stesso modo, questi tre doni non parlano di tre persone diverse, ma di tre modi complementari con cui ti riveli — dalla precisione luminosa del giorno fino alla profondità della notte.
+          </p>
+          <p class="italic text-amber-100/95">
+            Ogni dono custodisce una sfumatura di ciò che sei. Tocca ciascuna fase per svelare la tua dedica.
+          </p>
+        </div>
 
-    let isManualUpload = false;
-    let autoLoadRemaining = ASSET_SLOTS.length;
-    const objectUrls = {};
-    const loadedState = {
-      beachBg: false,
-      beachMouse: false,
-      spaceBg: false,
-      flyMouse: false,
-      moonBg: false,
-      coupleMouse: false
-    };
-<!-- ... existing code ... -->
-      if (count === 6) {
-        if (uploadBar) uploadBar.classList.add('hidden');
-        if (changePhotoBtn) {
-          if (isManualUpload) changePhotoBtn.classList.remove('hidden');
-          else changePhotoBtn.classList.add('hidden');
+        <div class="relative z-10">
+          <button type="button" onclick="closeIntro()" class="gem-button">
+            <span>✦</span>
+            <span>Scopri le tre fasi</span>
+            <span>✦</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CONTENUTO PRINCIPALE: VETRATA INTERATTIVA + BADGE                   -->
+    <!-- =================================================================== -->
+    <main class="relative z-10 max-w-6xl mx-auto px-3 sm:px-5 pt-4 sm:pt-6 pb-10 sm:pb-14">
+      <!-- Intestazione discreta -->
+      <header class="flex flex-wrap items-center justify-between gap-2 mb-3 sm:mb-4">
+        <div>
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-amber-200/75">
+            Vetrata interattiva
+          </p>
+          <h2 class="font-serif-title text-lg sm:text-2xl text-amber-50 tracking-wide">
+            Le Tre Fasi della Tua Luna
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span
+            id="progress-pill"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs border border-amber-200/30 bg-slate-950/70 text-amber-100/90"
+          >
+            <span>✦</span>
+            <span id="progress-text">0 / 3 fasi svelate</span>
+          </span>
+
+          <button
+            type="button"
+            onclick="openIntro()"
+            class="px-3 py-1.5 rounded-full text-xs border border-slate-600/70 bg-slate-900/70 text-slate-200 hover:border-amber-200/50 hover:text-amber-100 transition"
+          >
+            Rileggi dedica
+          </button>
+
+          <button
+            id="change-photo-btn"
+            type="button"
+            onclick="toggleUploadBar()"
+            class="hidden px-3 py-1.5 rounded-full text-xs border border-amber-300/40 bg-slate-900/80 text-amber-100 hover:bg-slate-800 transition"
+          >
+            Immagini
+          </button>
+        </div>
+      </header>
+
+      <!-- Barra di caricamento manuale (visibile SOLO se i 6 file non sono trovati nella cartella) -->
+      <section
+        id="upload-bar"
+        class="hidden mb-4 p-3 sm:p-4 rounded-2xl border border-amber-200/35 bg-slate-950/85 backdrop-blur-md shadow-xl"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div>
+            <p class="text-xs sm:text-sm font-medium text-amber-100">
+              Carica i 6 file delle tue vetrate e personaggi (oppure trascinali tutti insieme qui sopra)
+            </p>
+            <p id="upload-status" class="text-[11px] text-slate-300/80">
+              0 / 6 immagini caricate — l'anteprima usa intanto la vetrata integrata.
+            </p>
+          </div>
+
+          <label
+            for="imgUploadAll"
+            class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-300/20 border border-amber-200/60 text-amber-100 hover:bg-amber-300/30 transition"
+          >
+            <span>✦</span>
+            <span>Carica tutti i 6 file</span>
+          </label>
+          <input id="imgUploadAll" type="file" accept="image/*" multiple class="hidden" />
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <label for="imgUploadBeachBg" id="pill-beachBg" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">1. Mare</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadBeachBg" type="file" accept="image/*" class="hidden" />
+
+          <label for="imgUploadBeachMouse" id="pill-beachMouse" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">2. Topolino</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadBeachMouse" type="file" accept="image/*" class="hidden" />
+
+          <label for="imgUploadSpaceBg" id="pill-spaceBg" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">3. Spazio</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadSpaceBg" type="file" accept="image/*" class="hidden" />
+
+          <label for="imgUploadFlyMouse" id="pill-flyMouse" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">4. Astronauta</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadFlyMouse" type="file" accept="image/*" class="hidden" />
+
+          <label for="imgUploadMoonBg" id="pill-moonBg" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">5. Luna</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadMoonBg" type="file" accept="image/*" class="hidden" />
+
+          <label for="imgUploadCoupleMouse" id="pill-coupleMouse" class="cursor-pointer flex items-center justify-between gap-1 px-2.5 py-1.5 rounded-xl text-[11px] border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 transition">
+            <span class="truncate">6. Coppia</span><span class="status-dot text-slate-400">○</span>
+          </label>
+          <input id="imgUploadCoupleMouse" type="file" accept="image/*" class="hidden" />
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PALCO DELLA VETRATA INTERATTIVA (16:9)                            -->
+      <!-- ================================================================= -->
+      <section id="artwork-stage" class="stained-frame w-full aspect-[16/9] select-none">
+        <!-- 1. Vetrata SVG artistica di fallback (immediata prima del caricamento JPEG) -->
+        <svg
+          id="fallback-stained-glass"
+          class="absolute inset-0 w-full h-full"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="fbSky" cx="58%" cy="18%" r="75%">
+              <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.95" />
+              <stop offset="18%" stop-color="#38bdf8" stop-opacity="0.42" />
+              <stop offset="48%" stop-color="#1e3a6d" />
+              <stop offset="100%" stop-color="#0a1328" />
+            </radialGradient>
+            <linearGradient id="fbSea" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0d264d" />
+              <stop offset="45%" stop-color="#124e78" />
+              <stop offset="100%" stop-color="#0a1d37" />
+            </linearGradient>
+            <linearGradient id="fbBeach" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#3b352c" />
+              <stop offset="100%" stop-color="#1a1714" />
+            </linearGradient>
+            <radialGradient id="fbMoon" cx="42%" cy="38%" r="58%">
+              <stop offset="0%" stop-color="#fffdf2" />
+              <stop offset="68%" stop-color="#ebd5a7" />
+              <stop offset="100%" stop-color="#b89b6a" />
+            </radialGradient>
+          </defs>
+
+          <!-- Cielo -->
+          <rect width="1600" height="440" fill="url(#fbSky)" />
+
+          <!-- Raggi a vetrata -->
+          <g stroke="#080d1a" stroke-width="3">
+            <!-- Raggio blu (Luna Crescente) -->
+            <polygon points="928,162 560,104 575,0 785,0" fill="#2563eb" opacity="0.72" />
+            <polygon points="928,162 490,170 560,104" fill="#38bdf8" opacity="0.58" />
+            <!-- Raggio rosso (Luna Piena) -->
+            <polygon points="928,162 1016,0 1165,0 990,130" fill="#e11d48" opacity="0.75" />
+            <!-- Raggio viola (Luna Nuova) -->
+            <polygon points="928,162 1190,214 1152,276 992,212" fill="#9333ea" opacity="0.76" />
+            <!-- Raggi dorati verso il mare -->
+            <polygon points="928,162 770,440 870,440" fill="#ebd094" opacity="0.28" />
+            <polygon points="928,162 870,440 990,440" fill="#fef3c7" opacity="0.34" />
+            <polygon points="928,162 990,440 1090,440" fill="#ebd094" opacity="0.24" />
+          </g>
+
+          <!-- Nuvole laterali a vetrata -->
+          <g fill="#4c5c82" fill-opacity="0.75" stroke="#080d1a" stroke-width="3">
+            <path d="M0,370 Q130,220 290,280 Q410,210 535,310 Q640,300 720,390 L0,390 Z" />
+            <path d="M1600,370 Q1460,215 1300,280 Q1185,220 1060,320 Q970,325 910,390 L1600,390 Z" />
+          </g>
+
+          <!-- Luna centrale -->
+          <circle cx="928" cy="162" r="82" fill="url(#fbMoon)" stroke="#080d1a" stroke-width="4" />
+          <circle cx="905" cy="142" r="14" fill="#c7ad7c" opacity="0.45" />
+          <circle cx="952" cy="180" r="18" fill="#b79b68" opacity="0.38" />
+
+          <!-- Mare a tasselli -->
+          <rect y="390" width="1600" height="320" fill="url(#fbSea)" />
+          <g stroke="#080d1a" stroke-width="2.5" opacity="0.65">
+            <path d="M0,445 Q400,432 800,448 T1600,442" fill="none" />
+            <path d="M0,505 Q420,490 840,510 T1600,502" fill="none" />
+            <path d="M0,570 Q390,552 820,578 T1600,568" fill="none" />
+            <path d="M0,638 Q420,618 850,646 T1600,635" fill="none" />
+          </g>
+          <!-- Riflesso lunare sull'acqua -->
+          <ellipse cx="928" cy="520" rx="115" ry="110" fill="#fde68a" opacity="0.18" />
+
+          <!-- Spiaggia -->
+          <path d="M0,695 Q420,665 860,715 T1600,725 L1600,900 L0,900 Z" fill="url(#fbBeach)" stroke="#080d1a" stroke-width="3" />
+          <path d="M0,695 Q420,665 860,715 T1600,725" fill="none" stroke="#dbeafe" stroke-width="5" opacity="0.55" />
+
+          <!-- Topolino di fallback (nascosto appena arriva il PNG reale) -->
+          <g id="fallback-beach-mouse" transform="translate(662, 650)">
+            <ellipse cx="0" cy="84" rx="54" ry="14" fill="#090b10" opacity="0.55" />
+            <ellipse cx="0" cy="24" rx="46" ry="58" fill="#8b5a2b" stroke="#0b0d14" stroke-width="3.5" />
+            <circle cx="-30" cy="-32" r="20" fill="#c2834c" stroke="#0b0d14" stroke-width="3" />
+            <circle cx="28" cy="-30" r="19" fill="#c2834c" stroke="#0b0d14" stroke-width="3" />
+            <circle cx="0" cy="-18" r="30" fill="#9c6734" stroke="#0b0d14" stroke-width="3" />
+            <path d="M-2,-48 C-14,-66 -26,-56 -16,-44 C-10,-38 -2,-34 -2,-34 C-2,-34 6,-38 12,-44 C22,-56 10,-66 -2,-48 Z" transform="translate(2,-18) scale(0.85)" fill="#fb7185" stroke="#0b0d14" stroke-width="2" />
+          </g>
+        </svg>
+
+        <!-- 2. Sfondo reale della vetrata sul mare -->
+        <img
+          id="real-artwork-img"
+          alt="Vetrata artistica della Luna sul mare"
+          class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-700 pointer-events-none"
+        />
+
+        <!-- 3. Topolino PNG reale posizionato sulla spiaggia -->
+        <canvas
+          id="beach-mouse-layer"
+          width="1600"
+          height="900"
+          class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-500"
+        ></canvas>
+
+        <!-- 4. Overlay SVG interattivo (1600x900) per i 3 raggi e il topolino -->
+        <svg
+          id="rays-overlay"
+          class="absolute inset-0 w-full h-full z-10"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <defs>
+            <radialGradient id="mouseUnlockGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72" />
+              <stop offset="50%" stop-color="#fb7185" stop-opacity="0.34" />
+              <stop offset="100%" stop-color="#fb7185" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+
+          <!-- LUNA CRESCENTE (in alto a sinistra della Luna) -->
+          <g
+            id="ray-group-0"
+            class="ray-hotspot"
+            data-ray="blue"
+            role="button"
+            tabindex="0"
+            aria-label="Luna Crescente: Professionalità ed affidabilità"
+            onclick="openDedication(0)"
+            onkeydown="handleRayKeydown(event, 0)"
+          >
+            <polygon class="ray-polygon" points="855,155 572,102 580,0 772,0 855,108" />
+            <!-- Area touch estesa per smartphone -->
+            <circle cx="725" cy="92" r="64" fill="transparent" />
+            <g id="ray-guide-0">
+              <circle cx="725" cy="92" r="24" fill="#0ea5e9" opacity="0.24" class="ray-star" />
+              <path
+                class="ray-star"
+                d="M725,74 L730,87 L743,92 L730,97 L725,110 L720,97 L707,92 L720,87 Z"
+                fill="#e0f2fe"
+                stroke="#0369a1"
+                stroke-width="1.5"
+              />
+            </g>
+            <!-- Spunta dorata quando letto -->
+            <g id="ray-check-0" opacity="0">
+              <circle cx="725" cy="92" r="15" fill="#090e1c" fill-opacity="0.82" stroke="#ebd094" stroke-width="2" />
+              <path d="M718,92 L723,97 L733,86" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <g class="ray-tooltip" transform="translate(725, 134)">
+              <rect x="-86" y="-14" width="172" height="28" rx="14" fill="#081124" fill-opacity="0.9" stroke="#7dd3fc" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" fill="#e0f2fe" font-family="Cinzel, serif" font-size="12" letter-spacing="1.4">LUNA CRESCENTE</text>
+            </g>
+          </g>
+
+          <!-- LUNA PIENA (in alto a destra della Luna) -->
+          <g
+            id="ray-group-2"
+            class="ray-hotspot"
+            data-ray="red"
+            role="button"
+            tabindex="0"
+            aria-label="Luna Piena: Appassionata e passionale"
+            onclick="openDedication(2)"
+            onkeydown="handleRayKeydown(event, 2)"
+          >
+            <polygon class="ray-polygon" points="965,94 1018,0 1148,0 1002,120" />
+            <!-- Area touch estesa per smartphone -->
+            <circle cx="1038" cy="56" r="64" fill="transparent" />
+            <g id="ray-guide-2">
+              <circle cx="1038" cy="56" r="24" fill="#fb7185" opacity="0.26" class="ray-star" />
+              <path
+                class="ray-star"
+                d="M1038,38 L1043,51 L1056,56 L1043,61 L1038,74 L1033,61 L1020,56 L1033,51 Z"
+                fill="#ffe4e6"
+                stroke="#be123c"
+                stroke-width="1.5"
+              />
+            </g>
+            <g id="ray-check-2" opacity="0">
+              <circle cx="1038" cy="56" r="15" fill="#090e1c" fill-opacity="0.82" stroke="#ebd094" stroke-width="2" />
+              <path d="M1031,56 L1036,61 L1046,50" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <g class="ray-tooltip" transform="translate(1055, 98)">
+              <rect x="-72" y="-14" width="144" height="28" rx="14" fill="#081124" fill-opacity="0.9" stroke="#fda4af" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" fill="#ffe4e6" font-family="Cinzel, serif" font-size="12" letter-spacing="1.4">LUNA PIENA</text>
+            </g>
+          </g>
+
+          <!-- LUNA NUOVA (a destra/basso-destra della Luna) -->
+          <g
+            id="ray-group-1"
+            class="ray-hotspot"
+            data-ray="violet"
+            role="button"
+            tabindex="0"
+            aria-label="Luna Nuova: Introspettiva ed inaspettata"
+            onclick="openDedication(1)"
+            onkeydown="handleRayKeydown(event, 1)"
+          >
+            <polygon class="ray-polygon" points="1008,184 1172,212 1146,262 1005,216" />
+            <!-- Area touch estesa per smartphone -->
+            <circle cx="1088" cy="222" r="64" fill="transparent" />
+            <g id="ray-guide-1">
+              <circle cx="1088" cy="222" r="24" fill="#c084fc" opacity="0.26" class="ray-star" />
+              <path
+                class="ray-star"
+                d="M1088,204 L1093,217 L1106,222 L1093,227 L1088,240 L1083,227 L1070,222 L1083,217 Z"
+                fill="#f3e8ff"
+                stroke="#7e22ce"
+                stroke-width="1.5"
+              />
+            </g>
+            <g id="ray-check-1" opacity="0">
+              <circle cx="1088" cy="222" r="15" fill="#090e1c" fill-opacity="0.82" stroke="#ebd094" stroke-width="2" />
+              <path d="M1081,222 L1086,227 L1096,216" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+            <g class="ray-tooltip" transform="translate(1095, 266)">
+              <rect x="-74" y="-14" width="148" height="28" rx="14" fill="#081124" fill-opacity="0.9" stroke="#d8b4fe" stroke-width="1.2" />
+              <text x="0" y="4" text-anchor="middle" fill="#f3e8ff" font-family="Cinzel, serif" font-size="12" letter-spacing="1.4">LUNA NUOVA</text>
+            </g>
+          </g>
+
+          <!-- HOTSPOT TOPOLINO (si illumina e diventa cliccabile dopo tutte e 3 le fasi) -->
+          <g
+            id="mouse-hotspot"
+            role="button"
+            tabindex="-1"
+            aria-label="Tocca il topolino per iniziare il viaggio verso la Luna"
+            onclick="startFinaleAnimation()"
+            onkeydown="handleMouseKeydown(event)"
+          >
+            <circle cx="662" cy="645" r="122" fill="url(#mouseUnlockGlow)" class="mouse-aura" />
+            <circle cx="662" cy="645" r="95" fill="transparent" stroke="#fde68a" stroke-opacity="0.65" stroke-width="2.2" stroke-dasharray="8 8" class="mouse-aura" />
+
+            <!-- Cuoricini luminosi che fluttuano -->
+            <path
+              class="float-heart"
+              d="M652,516 C644,506 631,514 638,524 C644,531 652,536 652,536 C652,536 660,531 666,524 C673,514 660,506 652,516 Z"
+              fill="#fb7185"
+              stroke="#fff1f2"
+              stroke-width="1.4"
+            />
+            <path
+              class="float-heart"
+              style="animation-delay: 0.7s;"
+              d="M684,532 C679,525 670,530 675,537 C679,542 684,545 684,545 C684,545 689,542 693,537 C698,530 689,525 684,532 Z"
+              fill="#fda4af"
+              stroke="#fff1f2"
+              stroke-width="1.2"
+            />
+
+            <!-- Etichetta dorata -->
+            <g transform="translate(662, 768)">
+              <rect x="-118" y="-16" width="236" height="32" rx="16" fill="#081124" fill-opacity="0.92" stroke="#ebd094" stroke-width="1.5" />
+              <text x="0" y="5" text-anchor="middle" fill="#fef3c7" font-family="Cinzel, serif" font-size="12.5" letter-spacing="1.6">
+                ✦ TOCCA IL TOPOLINO ✦
+              </text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- 5. Fascia poetica traslucida adagiata sul mare (visibile su desktop dentro l'immagine) -->
+        <div class="hidden md:block absolute right-4 bottom-4 z-20 max-w-[400px] sea-band rounded-2xl px-4 py-3 pointer-events-none">
+          <p class="font-poetic text-[15px] leading-snug text-amber-50/95">
+            «La Luna non cambia mai davvero: resta sempre lo stesso corpo celeste, anche quando nel cielo sembra trasformarsi. Tocca ciascun raggio per svelare la tua dedica.»
+          </p>
+        </div>
+      </section>
+
+      <!-- Fascia poetica su smartphone (subito sotto l'immagine, per non coprire nulla) -->
+      <div class="md:hidden mt-3 sea-band rounded-2xl px-4 py-3 text-center">
+        <p class="font-poetic text-[16px] leading-snug text-amber-50/95">
+          La Luna non cambia mai davvero: ogni dono custodisce una sfumatura di ciò che sei. Tocca ciascun raggio qui sopra o scegli una fase qui sotto.
+        </p>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TRE BADGE SINCRONIZZATI A VETRATA                                 -->
+      <!-- ================================================================= -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+        <button
+          type="button"
+          data-phase="0"
+          onclick="openDedication(0)"
+          onmouseenter="highlightRay(0, true)"
+          onmouseleave="highlightRay(0, false)"
+          class="phase-badge text-left p-4 flex items-center gap-3.5"
+        >
+          <div class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center bg-sky-500/20 border border-sky-300/45 text-sky-200 text-lg">
+            🌒
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-serif-title text-sm text-sky-100 tracking-wider">LUNA CRESCENTE</span>
+              <span id="badge-check-0" class="text-xs text-amber-300 opacity-0 transition-opacity">✦ Letta</span>
+            </div>
+            <p class="text-xs text-slate-300/85 truncate mt-0.5">Professionalità ed affidabilità</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-phase="1"
+          onclick="openDedication(1)"
+          onmouseenter="highlightRay(1, true)"
+          onmouseleave="highlightRay(1, false)"
+          class="phase-badge text-left p-4 flex items-center gap-3.5"
+        >
+          <div class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center bg-purple-500/20 border border-purple-300/45 text-purple-200 text-lg">
+            🌑
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-serif-title text-sm text-purple-100 tracking-wider">LUNA NUOVA</span>
+              <span id="badge-check-1" class="text-xs text-amber-300 opacity-0 transition-opacity">✦ Letta</span>
+            </div>
+            <p class="text-xs text-slate-300/85 truncate mt-0.5">Introspettiva ed inaspettata</p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          data-phase="2"
+          onclick="openDedication(2)"
+          onmouseenter="highlightRay(2, true)"
+          onmouseleave="highlightRay(2, false)"
+          class="phase-badge text-left p-4 flex items-center gap-3.5"
+        >
+          <div class="w-11 h-11 rounded-full shrink-0 flex items-center justify-center bg-rose-500/20 border border-rose-300/45 text-rose-200 text-lg">
+            🌕
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-serif-title text-sm text-rose-100 tracking-wider">LUNA PIENA</span>
+              <span id="badge-check-2" class="text-xs text-amber-300 opacity-0 transition-opacity">✦ Letta</span>
+            </div>
+            <p class="text-xs text-slate-300/85 truncate mt-0.5">Appassionata e passionale</p>
+          </div>
+        </button>
+      </section>
+
+      <!-- PULSANTE SBLOCCATO PER AVVIARE IL VIAGGIO DEL TOPOLINO -->
+      <div id="finale-cta-wrap" class="hidden mt-6 text-center">
+        <button type="button" onclick="startFinaleAnimation()" class="gem-button">
+          <span>✦</span>
+          <span>Accompagna il topolino sulla Luna</span>
+          <span>✦</span>
+        </button>
+        <p class="text-xs text-amber-100/75 mt-2">
+          Hai svelato tutte le fasi: tocca il topolino sulla spiaggia oppure questo pulsante.
+        </p>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- MODALE SINGOLA DEDICA A VETRATA                                     -->
+    <!-- =================================================================== -->
+    <div id="dedication-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-phase-title">
+      <div class="modal-card relative w-full max-w-lg rounded-3xl border-2 border-slate-950 bg-slate-950/95 shadow-[0_24px_75px_rgba(0,0,0,0.88)] overflow-hidden">
+        <!-- Intestazione a vetrata dinamica -->
+        <div id="modal-header-glass" class="relative px-6 pt-6 pb-5 border-b border-amber-200/20 text-center">
+          <button
+            type="button"
+            onclick="closeDedicationModal()"
+            aria-label="Chiudi dedica"
+            class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-slate-950/70 border border-amber-200/30 text-amber-100 hover:bg-slate-900 flex items-center justify-center transition"
+          >
+            ✕
+          </button>
+
+          <div id="modal-icon-ring" class="w-14 h-14 mx-auto mb-2.5 rounded-full flex items-center justify-center text-2xl border-2"></div>
+          <p id="modal-subtitle" class="text-[11px] uppercase tracking-[0.24em] text-amber-100/85 mb-1"></p>
+          <h3 id="modal-phase-title" class="font-serif-title text-2xl sm:text-3xl text-amber-50 tracking-wider"></h3>
+        </div>
+
+        <!-- Corpo della dedica -->
+        <div class="px-6 sm:px-8 py-6">
+          <div id="modal-body-text" class="space-y-3.5 font-poetic text-[19px] sm:text-[21px] leading-relaxed text-slate-100/95"></div>
+
+          <p id="modal-quote" class="mt-5 pt-4 border-t border-amber-200/15 font-poetic italic text-[17px] text-amber-200/90 text-center"></p>
+
+          <div class="mt-6 flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="navigateDedication(-1)"
+              class="px-3.5 py-2 rounded-xl text-xs border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/40 transition"
+            >
+              ← Precedente
+            </button>
+
+            <button
+              type="button"
+              onclick="closeDedicationModal()"
+              class="px-4 py-2 rounded-xl text-xs font-medium border border-amber-200/45 bg-amber-300/15 text-amber-100 hover:bg-amber-300/25 transition"
+            >
+              Torna alla vetrata
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateDedication(1)"
+              class="px-3.5 py-2 rounded-xl text-xs border border-slate-700 bg-slate-900/80 text-slate-200 hover:border-amber-200/40 transition"
+            >
+              Successiva →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CANVAS E HUD DELL'ANIMAZIONE FINALE                                 -->
+    <!-- =================================================================== -->
+    <canvas id="finale-canvas"></canvas>
+
+    <div id="finale-controls">
+      <button
+        type="button"
+        onclick="skipToFinalDedication()"
+        class="px-4 py-2 rounded-full text-xs font-medium border border-amber-200/45 bg-slate-950/80 text-amber-100 backdrop-blur-md hover:bg-slate-900 transition shadow-lg"
+      >
+        Vai alla dedica →
+      </button>
+    </div>
+
+    <div id="finale-caption">
+      <p
+        id="finale-caption-text"
+        class="px-5 py-2.5 rounded-full font-poetic text-base sm:text-xl text-amber-50 text-center bg-slate-950/75 border border-amber-200/35 backdrop-blur-md shadow-xl"
+      ></p>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- MODALE PENSIERO FINALE DOPO L'INCONTRO SULLA LUNA                   -->
+    <!-- =================================================================== -->
+    <div id="final-modal" class="modal-backdrop" style="z-index: 60;" role="dialog" aria-modal="true" aria-labelledby="final-modal-title">
+      <div class="modal-card stained-arch-panel w-full max-w-lg px-6 sm:px-9 pt-8 pb-7 text-center">
+        <div class="light-sheen-layer"></div>
+
+        <div class="relative z-10 text-3xl mb-2">🌕✨</div>
+        <p class="relative z-10 text-[11px] uppercase tracking-[0.26em] text-amber-200/80 mb-1.5">
+          Tutte le tue fasi, insieme
+        </p>
+        <h3 id="final-modal-title" class="relative z-10 font-serif-title text-2xl sm:text-3xl text-amber-50 tracking-wide mb-4">
+          La Stessa, Meravigliosa Luna
+        </h3>
+
+        <div class="relative z-10 w-20 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+
+        <div class="relative z-10 space-y-3.5 font-poetic text-[18px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6">
+          <p>
+            Che tu sia luce precisa che guida, silenzio profondo che sorprende, o fiamma piena che travolge, ogni tua sfumatura fa parte dello stesso cielo.
+          </p>
+          <p class="italic text-amber-100">
+            E per raggiungerti, attraverserei ogni volta lo spazio intero.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="replayFinaleAnimation()" class="gem-button">
+            <span>✦</span>
+            <span>Rivedi il viaggio</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="closeFinalModal()"
+            class="px-5 py-3 rounded-full text-xs uppercase tracking-widest border border-slate-600/80 bg-slate-900/80 text-slate-200 hover:border-amber-200/50 hover:text-amber-100 transition"
+          >
+            Torna alla vetrata
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LOGICA INTERATTIVA, GESTIONE ASSET E ANIMAZIONE FINALE              -->
+    <!-- =================================================================== -->
+    <script>
+      /* =====================================================================
+      * 1. DATI DELLE TRE DEDICHE (senza riferimenti ai nomi dei colori)
+      * ===================================================================== */
+      const DEDICATIONS = [
+        {
+          title: 'LUNA CRESCENTE',
+          subtitle: 'Professionalità ed affidabilità',
+          icon: '🌒',
+          headerBg: 'linear-gradient(135deg, rgba(14, 116, 144, 0.55), rgba(15, 23, 42, 0.96))',
+          ringStyle: 'background: rgba(56, 189, 248, 0.18); border-color: rgba(125, 211, 252, 0.65); color: #e0f2fe;',
+          paragraphs: [
+            'Come la Luna Crescente, la tua presenza ha la precisione silenziosa delle cose vere: non ha bisogno di fare rumore per essere un punto fermo.',
+            'Ammiro il rigore con cui costruisci passo dopo passo ciò in cui credi, la lucidità con cui affronti le sfide e la sicurezza rara di sapere che, qualsiasi marea si alzi, su di te si può sempre contare.'
+          ],
+          quote: '«Un punto fermo nel cielo, capace di guidare la rotta anche nella notte più fitta.»'
+        },
+        {
+          title: 'LUNA NUOVA',
+          subtitle: 'Introspettiva ed inaspettata',
+          icon: '🌑',
+          headerBg: 'linear-gradient(135deg, rgba(126, 34, 206, 0.52), rgba(15, 23, 42, 0.96))',
+          ringStyle: 'background: rgba(192, 132, 252, 0.18); border-color: rgba(216, 180, 254, 0.65); color: #f3e8ff;',
+          paragraphs: [
+            'Nella fase di Luna Nuova la luce sceglie di custodirsi dentro, lontano dagli sguardi superficiali. È il tuo spazio più autentico: fatto di ascolto, profondità e pensieri che non concedi mai per caso.',
+            'E proprio quando si crede di conoscerti, sai sorprendere con una sfumatura nuova, un’intuizione o uno sguardo inaspettato che rimette tutto in prospettiva.'
+          ],
+          quote: '«La bellezza più rara è quella che si rivela soltanto a chi sa fermarsi ad osservare.»'
+        },
+        {
+          title: 'LUNA PIENA',
+          subtitle: 'Appassionata e passionale',
+          icon: '🌕',
+          headerBg: 'linear-gradient(135deg, rgba(190, 18, 60, 0.52), rgba(15, 23, 42, 0.96))',
+          ringStyle: 'background: rgba(251, 113, 133, 0.18); border-color: rgba(253, 164, 175, 0.65); color: #ffe4e6;',
+          paragraphs: [
+            'Quando la Luna è piena non trattiene nulla: sprigiona tutta la sua luce e muove gli oceani. È così che vivi ciò che ami — con entusiasmo vero, calore e un’intensità che accende chi ti sta accanto.',
+            'Questo dono è per la tua energia vitale, per il fuoco che porti dentro e per quel magnetismo naturale a cui è impossibile resistere.'
+          ],
+          quote: '«Luce piena che non chiede permesso, e trasforma ogni notte in una meraviglia.»'
         }
-      } else if (autoLoadRemaining <= 0 || isManualUpload) {
-        if (uploadBar) uploadBar.classList.remove('hidden');
-        if (changePhotoBtn && isManualUpload) changePhotoBtn.classList.remove('hidden');
-      }
-    }
+      ];
 
-    /**
-     * Scontorna un'immagine PNG/JPEG rimuovendo lo sfondo bianco dai soli bordi esterni
-     * (preservando la tuta bianca all'interno dei contorni a china) e ritaglia sul bounding box.
-     * Ridimensiona a max 1024px per prestazioni istantanee anche su smartphone.
-     */
-    function extractCutoutSprite(img) {
-      const rawW = img.naturalWidth || img.width;
-      const rawH = img.naturalHeight || img.height;
-      const maxDim = 1024;
-      const scaleDown = Math.min(1, maxDim / Math.max(1, rawW, rawH));
-      const w = Math.max(1, Math.round(rawW * scaleDown));
-      const h = Math.max(1, Math.round(rawH * scaleDown));
+      /* =====================================================================
+      * 2. STATO DI NAVIGAZIONE E SBLOCCO DEL TOPOLINO
+      * ===================================================================== */
+      const visitedPhases = new Set();
+      let currentModalIndex = 0;
+      let mouseUnlocked = false;
 
-      const tmp = document.createElement('canvas');
-      tmp.width = w;
-      tmp.height = h;
-      const tCtx = tmp.getContext('2d', { willReadFrequently: true });
-      tCtx.drawImage(img, 0, 0, w, h);
-<!-- ... existing code ... -->
-    // Tentativo di caricamento automatico dei 6 file nella stessa cartella
-    function tryAutoLoadSlot(slot, candidateIdx) {
-      if (candidateIdx >= slot.candidates.length) {
-        autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
-        refreshUploadUi();
-        return;
+      function closeIntro() {
+        const overlay = document.getElementById('intro-overlay');
+        if (overlay) overlay.classList.add('is-hidden');
       }
-      const src = slot.candidates[candidateIdx];
-      const img = new Image();
-      img.onload = () => {
-        autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
-        if (!loadedState[slot.key]) {
-          applyLoadedAsset(slot.key, img, src);
-        } else {
-          refreshUploadUi();
+
+      function openIntro() {
+        const overlay = document.getElementById('intro-overlay');
+        if (overlay) overlay.classList.remove('is-hidden');
+      }
+
+      function highlightRay(index, active) {
+        const ray = document.getElementById(`ray-group-${index}`);
+        if (ray) ray.classList.toggle('is-highlighted', active);
+      }
+
+      function handleRayKeydown(e, index) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDedication(index);
         }
+      }
+
+      function handleMouseKeydown(e) {
+        if (mouseUnlocked && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          startFinaleAnimation();
+        }
+      }
+
+      function updateProgressUi() {
+        const count = visitedPhases.size;
+        const progressText = document.getElementById('progress-text');
+        if (progressText) {
+          progressText.textContent = count === 3 ? '3 / 3 fasi svelate ✦' : `${count} / 3 fasi svelate`;
+        }
+
+        visitedPhases.forEach((idx) => {
+          const badgeCheck = document.getElementById(`badge-check-${idx}`);
+          if (badgeCheck) badgeCheck.classList.remove('opacity-0');
+
+          const rayGuide = document.getElementById(`ray-guide-${idx}`);
+          const rayCheck = document.getElementById(`ray-check-${idx}`);
+          if (rayGuide) rayGuide.setAttribute('opacity', '0');
+          if (rayCheck) rayCheck.setAttribute('opacity', '1');
+        });
+      }
+
+      function unlockMouse() {
+        if (mouseUnlocked) return;
+        mouseUnlocked = true;
+        const hotspot = document.getElementById('mouse-hotspot');
+        if (hotspot) {
+          hotspot.classList.add('is-unlocked');
+          hotspot.setAttribute('tabindex', '0');
+        }
+        const ctaWrap = document.getElementById('finale-cta-wrap');
+        if (ctaWrap) ctaWrap.classList.remove('hidden');
+      }
+
+      function openDedication(index) {
+        currentModalIndex = ((index % 3) + 3) % 3;
+        const data = DEDICATIONS[currentModalIndex];
+        visitedPhases.add(currentModalIndex);
+        updateProgressUi();
+
+        const headerGlass = document.getElementById('modal-header-glass');
+        const iconRing = document.getElementById('modal-icon-ring');
+        const subtitle = document.getElementById('modal-subtitle');
+        const title = document.getElementById('modal-phase-title');
+        const body = document.getElementById('modal-body-text');
+        const quote = document.getElementById('modal-quote');
+
+        if (headerGlass) headerGlass.style.background = data.headerBg;
+        if (iconRing) {
+          iconRing.setAttribute('style', data.ringStyle);
+          iconRing.textContent = data.icon;
+        }
+        if (subtitle) subtitle.textContent = data.subtitle;
+        if (title) title.textContent = data.title;
+        if (body) {
+          body.innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        }
+        if (quote) quote.textContent = data.quote;
+
+        const modal = document.getElementById('dedication-modal');
+        if (modal) modal.classList.add('is-open');
+      }
+
+      function navigateDedication(step) {
+        openDedication(currentModalIndex + step);
+      }
+
+      function closeDedicationModal() {
+        const modal = document.getElementById('dedication-modal');
+        if (modal) modal.classList.remove('is-open');
+        if (visitedPhases.size === 3) {
+          unlockMouse();
+        }
+      }
+
+      function openFinalModal() {
+        const modal = document.getElementById('final-modal');
+        if (modal) modal.classList.add('is-open');
+      }
+
+      function closeFinalModal() {
+        const modal = document.getElementById('final-modal');
+        if (modal) modal.classList.remove('is-open');
+        stopFinaleAnimation();
+      }
+
+      // Chiudi le modali cliccando sullo sfondo o premendo Esc
+      document.getElementById('dedication-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'dedication-modal') closeDedicationModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const dedModal = document.getElementById('dedication-modal');
+          if (dedModal && dedModal.classList.contains('is-open')) {
+            closeDedicationModal();
+          }
+        }
+      });
+
+      /* =====================================================================
+      * 3. CARICAMENTO AUTOMATICO / MANUALE DEI 6 FILE E SCONTORNO PNG
+      * ===================================================================== */
+      const ASSET_SLOTS = [
+        {
+          key: 'beachBg',
+          label: '1. Mare',
+          inputId: 'imgUploadBeachBg',
+          candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq.jpeg', './1_mare.jpeg', './1_mare.jpg']
+        },
+        {
+          key: 'beachMouse',
+          label: '2. Topolino',
+          inputId: 'imgUploadBeachMouse',
+          candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq (1).png', './2_topolino.png', './topolino_spiaggia.png']
+        },
+        {
+          key: 'spaceBg',
+          label: '3. Spazio',
+          inputId: 'imgUploadSpaceBg',
+          candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm.jpeg', './3_spazio.jpeg', './2_spazio_sfondo.jpg']
+        },
+        {
+          key: 'flyMouse',
+          label: '4. Astronauta',
+          inputId: 'imgUploadFlyMouse',
+          candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm (1).png', './4_astronauta.png', './topolino_volo.png']
+        },
+        {
+          key: 'moonBg',
+          label: '5. Luna',
+          inputId: 'imgUploadMoonBg',
+          candidates: ['./Gemini_Generated_Image_txecd5txecd5txec.jpeg', './5_luna.jpeg', './3_luna_sfondo.jpg']
+        },
+        {
+          key: 'coupleMouse',
+          label: '6. Coppia',
+          inputId: 'imgUploadCoupleMouse',
+          candidates: ['./Gemini_Generated_Image_txecd5txecd5txec (1).png', './6_coppia.png', './coppia_abbraccio.png']
+        }
+      ];
+
+      let isManualUpload = false;
+      let autoLoadRemaining = ASSET_SLOTS.length;
+      const loadedState = {
+        beachBg: false,
+        beachMouse: false,
+        spaceBg: false,
+        flyMouse: false,
+        moonBg: false,
+        coupleMouse: false
       };
-      img.onerror = () => tryAutoLoadSlot(slot, candidateIdx + 1);
-      img.src = src;
-    }
 
-    ASSET_SLOTS.forEach((slot) => tryAutoLoadSlot(slot, 0));
-<!-- ... existing code ... -->
-    window.addEventListener('resize', () => {
-      if (finaleRunning) {
+      let cleanSpaceBgCanvas = null;
+      let cleanMoonBgCanvas = null;
+      let beachMouseSprite = null;
+      let flyMouseSprite = null;
+      let coupleMouseSprite = null;
+
+      function toggleUploadBar() {
+        const bar = document.getElementById('upload-bar');
+        if (bar) bar.classList.toggle('hidden');
+      }
+
+      function refreshUploadUi() {
+        const count = Object.values(loadedState).filter(Boolean).length;
+        const statusEl = document.getElementById('upload-status');
+        const uploadBar = document.getElementById('upload-bar');
+        const changePhotoBtn = document.getElementById('change-photo-btn');
+
+        if (statusEl) {
+          statusEl.textContent =
+            count === 6
+              ? 'Tutte e 6 le immagini sono caricate e pronte!'
+              : `${count} / 6 immagini caricate — seleziona o trascina i file mancanti.`;
+        }
+
+        ASSET_SLOTS.forEach((slot) => {
+          const pill = document.getElementById(`pill-${slot.key}`);
+          if (!pill) return;
+          const dot = pill.querySelector('.status-dot');
+          if (loadedState[slot.key]) {
+            pill.classList.add('border-emerald-400/60', 'text-emerald-100');
+            if (dot) {
+              dot.textContent = '✓';
+              dot.classList.remove('text-slate-400');
+              dot.classList.add('text-emerald-300');
+            }
+          }
+        });
+
+        if (count === 6) {
+          if (uploadBar) uploadBar.classList.add('hidden');
+          if (changePhotoBtn) {
+            if (isManualUpload) changePhotoBtn.classList.remove('hidden');
+            else changePhotoBtn.classList.add('hidden');
+          }
+        } else if (autoLoadRemaining <= 0 || isManualUpload) {
+          if (uploadBar) uploadBar.classList.remove('hidden');
+          if (changePhotoBtn && isManualUpload) changePhotoBtn.classList.remove('hidden');
+        }
+      }
+
+      /**
+       * Scontorna un'immagine PNG/JPEG rimuovendo lo sfondo bianco dai soli bordi esterni
+       * (preservando la tuta bianca all'interno dei contorni a china) e ritaglia sul bounding box.
+       * Ridimensiona a max 1024px per prestazioni istantanee anche su smartphone.
+       */
+      function extractCutoutSprite(img) {
+        try {
+          const rawW = img.naturalWidth || img.width;
+          const rawH = img.naturalHeight || img.height;
+          const maxDim = 1024;
+          const scaleDown = Math.min(1, maxDim / Math.max(1, rawW, rawH));
+          const w = Math.max(1, Math.round(rawW * scaleDown));
+          const h = Math.max(1, Math.round(rawH * scaleDown));
+
+          const tmp = document.createElement('canvas');
+          tmp.width = w;
+          tmp.height = h;
+          const tCtx = tmp.getContext('2d', { willReadFrequently: true });
+          tCtx.drawImage(img, 0, 0, w, h);
+
+          const imgData = tCtx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+
+          // Verifica se i 4 angoli sono già trasparenti; in tal caso salta il flood-fill
+          const cornerAlphas = [
+            data[3],
+            data[(w - 1) * 4 + 3],
+            data[((h - 1) * w) * 4 + 3],
+            data[((h - 1) * w + (w - 1)) * 4 + 3]
+          ];
+          const hasOpaqueWhiteBg = cornerAlphas.some((a) => a > 200);
+
+          if (hasOpaqueWhiteBg) {
+            const visited = new Uint8Array(w * h);
+            const queue = new Int32Array(w * h);
+            let head = 0;
+            let tail = 0;
+
+            const isNearWhite = (idx) => {
+              const p = idx * 4;
+              const r = data[p];
+              const g = data[p + 1];
+              const b = data[p + 2];
+              const a = data[p + 3];
+              if (a < 25) return true;
+              const maxC = Math.max(r, g, b);
+              const minC = Math.min(r, g, b);
+              return r > 224 && g > 224 && b > 224 && maxC - minC < 26;
+            };
+
+            const enqueue = (x, y) => {
+              const idx = y * w + x;
+              if (!visited[idx] && isNearWhite(idx)) {
+                visited[idx] = 1;
+                queue[tail++] = idx;
+              }
+            };
+
+            for (let x = 0; x < w; x++) {
+              enqueue(x, 0);
+              enqueue(x, h - 1);
+            }
+            for (let y = 0; y < h; y++) {
+              enqueue(0, y);
+              enqueue(w - 1, y);
+            }
+
+            while (head < tail) {
+              const idx = queue[head++];
+              data[idx * 4 + 3] = 0;
+              const x = idx % w;
+              const y = (idx - x) / w;
+              if (x > 0) enqueue(x - 1, y);
+              if (x < w - 1) enqueue(x + 1, y);
+              if (y > 0) enqueue(x, y - 1);
+              if (y < h - 1) enqueue(x, y + 1);
+            }
+            tCtx.putImageData(imgData, 0, 0);
+          }
+
+          // Calcola il bounding box dei pixel visibili
+          let minX = w;
+          let minY = h;
+          let maxX = 0;
+          let maxY = 0;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              if (data[(y * w + x) * 4 + 3] > 20) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+
+          if (maxX <= minX || maxY <= minY) return tmp;
+
+          const pad = 4;
+          const cx = Math.max(0, minX - pad);
+          const cy = Math.max(0, minY - pad);
+          const cw = Math.min(w - cx, maxX - minX + 1 + pad * 2);
+          const ch = Math.min(h - cy, maxY - minY + 1 + pad * 2);
+
+          const cropped = document.createElement('canvas');
+          cropped.width = cw;
+          cropped.height = ch;
+          cropped.getContext('2d').drawImage(tmp, cx, cy, cw, ch, 0, 0, cw, ch);
+          return cropped;
+        } catch (err) {
+          return img;
+        }
+      }
+
+      function imageToOffscreenCanvas(img) {
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth || img.width;
+        c.height = img.naturalHeight || img.height;
+        c.getContext('2d').drawImage(img, 0, 0);
+        return c;
+      }
+
+      function renderBeachMouseOnStage() {
+        const layer = document.getElementById('beach-mouse-layer');
+        if (!layer || !beachMouseSprite) return;
+        const ctx = layer.getContext('2d');
+        ctx.clearRect(0, 0, layer.width, layer.height);
+
+        // Posiziona il topolino PNG sulla spiaggia (x: 662, base piedi: 744)
+        const targetH = 262;
+        const aspect = beachMouseSprite.width / Math.max(1, beachMouseSprite.height);
+        const targetW = targetH * aspect;
+        const dx = 662 - targetW * 0.5;
+        const dy = 744 - targetH;
+
+        // Ombra morbida sotto il topolino sulla sabbia
+        ctx.save();
+        ctx.fillStyle = 'rgba(8, 10, 14, 0.52)';
+        ctx.beginPath();
+        ctx.ellipse(658, 736, targetW * 0.34, 15, -0.05, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.drawImage(beachMouseSprite, dx, dy, targetW, targetH);
+
+        const fbMouse = document.getElementById('fallback-beach-mouse');
+        if (fbMouse) fbMouse.style.display = 'none';
+      }
+
+      function applyLoadedAsset(slotKey, img, srcUrl) {
+        loadedState[slotKey] = true;
+
+        if (slotKey === 'beachBg') {
+          const realImg = document.getElementById('real-artwork-img');
+          if (realImg) {
+            realImg.src = srcUrl;
+            realImg.classList.remove('opacity-0');
+          }
+        } else if (slotKey === 'beachMouse') {
+          beachMouseSprite = extractCutoutSprite(img);
+          renderBeachMouseOnStage();
+        } else if (slotKey === 'spaceBg') {
+          cleanSpaceBgCanvas = imageToOffscreenCanvas(img);
+        } else if (slotKey === 'flyMouse') {
+          flyMouseSprite = extractCutoutSprite(img);
+        } else if (slotKey === 'moonBg') {
+          cleanMoonBgCanvas = imageToOffscreenCanvas(img);
+        } else if (slotKey === 'coupleMouse') {
+          coupleMouseSprite = extractCutoutSprite(img);
+        }
+
+        refreshUploadUi();
+      }
+
+      // Tentativo di caricamento automatico dei 6 file nella stessa cartella
+      function tryAutoLoadSlot(slot, candidateIdx) {
+        if (candidateIdx >= slot.candidates.length) {
+          autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
+          refreshUploadUi();
+          return;
+        }
+        const src = slot.candidates[candidateIdx];
+        const img = new Image();
+        img.onload = () => {
+          autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
+          if (!loadedState[slot.key]) {
+            applyLoadedAsset(slot.key, img, src);
+          } else {
+            refreshUploadUi();
+          }
+        };
+        img.onerror = () => tryAutoLoadSlot(slot, candidateIdx + 1);
+        img.src = src;
+      }
+
+      ASSET_SLOTS.forEach((slot) => tryAutoLoadSlot(slot, 0));
+
+      // Riconoscimento automatico dal nome file per caricamento multiplo / drag & drop
+      function detectSlotFromFilename(name) {
+        const n = name.toLowerCase();
+        if (n.includes('nbdquy') && n.includes('(1)')) return 'beachMouse';
+        if (n.includes('nbdquy')) return 'beachBg';
+        if (n.includes('8dgmi9') && n.includes('(1)')) return 'flyMouse';
+        if (n.includes('8dgmi9')) return 'spaceBg';
+        if (n.includes('txecd5') && n.includes('(1)')) return 'coupleMouse';
+        if (n.includes('txecd5')) return 'moonBg';
+        if (n.includes('topolino') || n.includes('2_')) return 'beachMouse';
+        if (n.includes('mare') || n.includes('1_')) return 'beachBg';
+        if (n.includes('astronauta') || n.includes('volo') || n.includes('4_')) return 'flyMouse';
+        if (n.includes('spazio') || n.includes('3_')) return 'spaceBg';
+        if (n.includes('coppia') || n.includes('abbraccio') || n.includes('6_')) return 'coupleMouse';
+        if (n.includes('luna') || n.includes('5_')) return 'moonBg';
+        return null;
+      }
+
+      function loadFileIntoSlot(file, slotKey) {
+        if (!file || !slotKey) return;
+        isManualUpload = true;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => applyLoadedAsset(slotKey, img, url);
+        img.src = url;
+      }
+
+      ASSET_SLOTS.forEach((slot) => {
+        const input = document.getElementById(slot.inputId);
+        if (input) {
+          input.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (file) loadFileIntoSlot(file, slot.key);
+          });
+        }
+      });
+
+      function handleMultipleFiles(fileList) {
+        const files = Array.from(fileList || []);
+        const unmatched = [];
+        files.forEach((file) => {
+          const key = detectSlotFromFilename(file.name);
+          if (key) loadFileIntoSlot(file, key);
+          else unmatched.push(file);
+        });
+        unmatched.forEach((file) => {
+          const nextEmpty = ASSET_SLOTS.find((s) => !loadedState[s.key]);
+          if (nextEmpty) loadFileIntoSlot(file, nextEmpty.key);
+        });
+      }
+
+      document.getElementById('imgUploadAll')?.addEventListener('change', (e) => {
+        handleMultipleFiles(e.target.files);
+      });
+
+      const stageEl = document.getElementById('artwork-stage');
+      if (stageEl) {
+        ['dragenter', 'dragover'].forEach((ev) => {
+          stageEl.addEventListener(ev, (e) => {
+            e.preventDefault();
+            stageEl.classList.add('drop-active');
+          });
+        });
+        ['dragleave', 'drop'].forEach((ev) => {
+          stageEl.addEventListener(ev, (e) => {
+            e.preventDefault();
+            stageEl.classList.remove('drop-active');
+          });
+        });
+        stageEl.addEventListener('drop', (e) => {
+          if (e.dataTransfer && e.dataTransfer.files.length) {
+            handleMultipleFiles(e.dataTransfer.files);
+          }
+        });
+      }
+
+      /* =====================================================================
+      * 4. MOTORE DELL'ANIMAZIONE FINALE (VIAGGIO VERSO LA LUNA)
+      * ===================================================================== */
+      const finaleCanvas = document.getElementById('finale-canvas');
+      const finaleCtx = finaleCanvas ? finaleCanvas.getContext('2d') : null;
+      let finaleRunning = false;
+      let finaleRafId = null;
+      let finaleStartTime = 0;
+      let finalModalTriggered = false;
+      let canvasW = window.innerWidth;
+      let canvasH = window.innerHeight;
+      let spaceStars = [];
+      let flameSparks = [];
+      let lunarDust = [];
+      let reunionHearts = [];
+
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOutCubic = (t) => {
+        const c = clamp01(t);
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      };
+
+      function resizeFinaleCanvas() {
+        if (!finaleCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = window.innerWidth;
+        canvasH = window.innerHeight;
+        finaleCanvas.width = Math.round(canvasW * dpr);
+        finaleCanvas.height = Math.round(canvasH * dpr);
+        if (finaleCtx) finaleCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initVoyageBackdropStars() {
+        spaceStars = [];
+        const colors = ['#fffbeb', '#bae6fd', '#e9d5ff', '#fecdd3'];
+        for (let i = 0; i < 65; i++) {
+          spaceStars.push({
+            x: Math.random() * canvasW,
+            y: Math.random() * canvasH,
+            size: 1.5 + Math.random() * 2.8,
+            speed: 0.4 + Math.random() * 1.4,
+            alpha: 0.35 + Math.random() * 0.65,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function getCoverRect(imgW, imgH, boxW, boxH, zoom = 1) {
+        const scale = Math.max(boxW / Math.max(1, imgW), boxH / Math.max(1, imgH)) * zoom;
+        const dw = imgW * scale;
+        const dh = imgH * scale;
+        return {
+          dx: (boxW - dw) * 0.5,
+          dy: (boxH - dh) * 0.5,
+          dw,
+          dh
+        };
+      }
+
+      function setFinaleCaption(text) {
+        const wrap = document.getElementById('finale-caption');
+        const el = document.getElementById('finale-caption-text');
+        if (!wrap || !el) return;
+        if (!text) {
+          wrap.classList.remove('active');
+          return;
+        }
+        if (el.textContent !== text) el.textContent = text;
+        wrap.classList.add('active');
+      }
+
+      function hideFinaleHud() {
+        document.getElementById('finale-controls')?.classList.remove('active');
+        document.getElementById('finale-caption')?.classList.remove('active');
+      }
+
+      function drawLuminousStar(ctx, x, y, r, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r * 1.6);
+        ctx.quadraticCurveTo(x, y, x + r * 1.6, y);
+        ctx.quadraticCurveTo(x, y, x, y + r * 1.6);
+        ctx.quadraticCurveTo(x, y, x - r * 1.6, y);
+        ctx.quadraticCurveTo(x, y, x, y - r * 1.6);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPainterlyHeart(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(x, y);
+        ctx.fillStyle = color;
+        ctx.strokeStyle = 'rgba(255, 241, 242, 0.75)';
+        ctx.lineWidth = Math.max(1, size * 0.1);
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.35);
+        ctx.bezierCurveTo(-size * 0.9, -size * 0.25, -size * 0.55, -size * 1.0, 0, -size * 0.42);
+        ctx.bezierCurveTo(size * 0.55, -size * 1.0, size * 0.9, -size * 0.25, 0, size * 0.35);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawFlyingMouseSprite(ctx, cx, cy, targetH, rotation, alpha, t) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(cx, cy);
+        ctx.rotate(rotation);
+
+        // Bagliore caldo dietro i razzi
+        const glowR = targetH * 0.55;
+        const g = ctx.createRadialGradient(0, targetH * 0.2, glowR * 0.1, 0, targetH * 0.2, glowR);
+        g.addColorStop(0, `rgba(254, 215, 130, ${0.42 + Math.sin(t * 14) * 0.08})`);
+        g.addColorStop(0.55, 'rgba(251, 146, 60, 0.16)');
+        g.addColorStop(1, 'rgba(251, 146, 60, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, targetH * 0.2, glowR, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (flyMouseSprite) {
+          const aspect = flyMouseSprite.width / Math.max(1, flyMouseSprite.height);
+          const w = targetH * aspect;
+          ctx.drawImage(flyMouseSprite, -w * 0.5, -targetH * 0.5, w, targetH);
+        } else {
+          // Fallback elegante se il PNG non è ancora caricato
+          ctx.fillStyle = '#f8f5ec';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, targetH * 0.24, targetH * 0.32, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(0, -targetH * 0.26, targetH * 0.2, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.45)';
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawTakeoffScene(ctx, t, alpha) {
+        const p = clamp01(t / 2.6);
+        const lift = easeInOutCubic(clamp01((t - 0.55) / 2.05));
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Sfondo mare reale o vetrata notturna di fallback
+        const realBeach = document.getElementById('real-artwork-img');
+        if (loadedState.beachBg && realBeach && realBeach.complete && realBeach.naturalWidth > 0) {
+          const rect = getCoverRect(realBeach.naturalWidth, realBeach.naturalHeight, canvasW, canvasH, 1.0 + lift * 0.06);
+          ctx.drawImage(realBeach, rect.dx, rect.dy, rect.dw, rect.dh);
+        } else {
+          const bg = ctx.createLinearGradient(0, 0, 0, canvasH);
+          bg.addColorStop(0, '#0c1d3d');
+          bg.addColorStop(0.55, '#123e68');
+          bg.addColorStop(1, '#1a1714');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, canvasW, canvasH);
+        }
+
+        // Bagliore dorato sul punto di decollo
+        const isPortrait = canvasH > canvasW;
+        const startX = isPortrait ? canvasW * 0.42 : canvasW * 0.41;
+        const startY = isPortrait ? canvasH * 0.72 : canvasH * 0.72;
+        const moonX = isPortrait ? canvasW * 0.58 : canvasW * 0.58;
+        const moonY = isPortrait ? canvasH * 0.18 : canvasH * 0.18;
+
+        const curX = startX + (moonX - startX) * lift + Math.sin(t * 5) * 4 * lift;
+        const curY = startY + (moonY - startY) * lift;
+
+        // Lampo lunare di trasformazione in astronauta (0.3s -> 0.85s)
+        const flash = Math.sin(clamp01((t - 0.2) / 0.75) * Math.PI);
+        if (flash > 0.02) {
+          const fr = Math.min(canvasW, canvasH) * (0.12 + flash * 0.18);
+          const fg = ctx.createRadialGradient(startX, startY, 0, startX, startY, fr);
+          fg.addColorStop(0, `rgba(255, 250, 230, ${flash * 0.85})`);
+          fg.addColorStop(0.5, `rgba(235, 208, 148, ${flash * 0.35})`);
+          fg.addColorStop(1, 'rgba(235, 208, 148, 0)');
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(startX, startY, fr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Disegna topolino spiaggia che sfuma nel topolino astronauta in decollo
+        const spriteH = Math.min(canvasW, canvasH) * (isPortrait ? 0.32 : 0.34) * (1 - lift * 0.38);
+        if (t < 0.7 && beachMouseSprite) {
+          const aBeach = clamp01(1 - (t - 0.3) / 0.4);
+          const aspect = beachMouseSprite.width / Math.max(1, beachMouseSprite.height);
+          const w = spriteH * aspect;
+          ctx.save();
+          ctx.globalAlpha = alpha * aBeach;
+          ctx.drawImage(beachMouseSprite, startX - w * 0.5, startY - spriteH * 0.5, w, spriteH);
+          ctx.restore();
+        }
+
+        if (t >= 0.35) {
+          const aFly = clamp01((t - 0.35) / 0.35);
+          drawFlyingMouseSprite(ctx, curX, curY, spriteH * 1.15, -0.1 * lift, alpha * aFly, t);
+
+          if (Math.random() < 0.85) {
+            flameSparks.push({
+              x: curX + (Math.random() - 0.5) * 26,
+              y: curY + spriteH * 0.42,
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: 2.5 + Math.random() * 2.5,
+              size: 3 + Math.random() * 4,
+              isHeart: Math.random() < 0.16,
+              color: Math.random() < 0.25 ? '#fb7185' : '#fde68a',
+              alpha: 0.9,
+              life: 0,
+              maxLife: 36 + Math.random() * 18
+            });
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function drawSpaceVoyageScene(ctx, t, alpha) {
+        const flyP = easeInOutCubic(clamp01((t - 2.3) / 4.8));
+        const isPortrait = canvasH > canvasW;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (cleanSpaceBgCanvas) {
+          const zoom = 1.0 + flyP * 0.075;
+          const rect = getCoverRect(cleanSpaceBgCanvas.width, cleanSpaceBgCanvas.height, canvasW, canvasH, zoom);
+          if (isPortrait) {
+            rect.dx = canvasW * 0.54 - rect.dw * 0.56;
+          }
+          ctx.drawImage(cleanSpaceBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
+
+          spaceStars.forEach((s) => {
+            s.x -= s.speed * 0.8;
+            s.y += s.speed * 0.55;
+            if (s.x < -16) s.x = canvasW + 16;
+            if (s.y > canvasH + 16) s.y = -16;
+            drawLuminousStar(ctx, s.x, s.y, s.size * 0.72, s.color, alpha * s.alpha * 0.65);
+          });
+
+          ctx.globalAlpha = alpha;
+
+          const moonScreenX = rect.dx + 0.581 * rect.dw;
+          const moonScreenY = rect.dy + 0.178 * rect.dh;
+          const moonGlowR = rect.dw * (0.095 + Math.sin(t * 2.4) * 0.008);
+          const mHalo = ctx.createRadialGradient(moonScreenX, moonScreenY, moonGlowR * 0.35, moonScreenX, moonScreenY, moonGlowR * 1.9);
+          mHalo.addColorStop(0, 'rgba(255, 250, 232, 0.36)');
+          mHalo.addColorStop(0.55, 'rgba(235, 208, 148, 0.14)');
+          mHalo.addColorStop(1, 'rgba(235, 208, 148, 0)');
+          ctx.fillStyle = mHalo;
+          ctx.beginPath();
+          ctx.arc(moonScreenX, moonScreenY, moonGlowR * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          const startX = isPortrait ? canvasW * 0.24 : rect.dx + 0.31 * rect.dw;
+          const startY = isPortrait ? canvasH * 0.82 : rect.dy + 0.82 * rect.dh;
+          const ctrlX = isPortrait ? canvasW * 0.38 : rect.dx + 0.42 * rect.dw;
+          const ctrlY = isPortrait ? canvasH * 0.54 : rect.dy + 0.56 * rect.dh;
+          const endX = isPortrait ? Math.min(canvasW * 0.64, moonScreenX) : rect.dx + 0.56 * rect.dw;
+          const endY = isPortrait ? Math.max(canvasH * 0.24, moonScreenY + 42) : rect.dy + 0.25 * rect.dh;
+
+          const oneM = 1 - flyP;
+          const heroX = oneM * oneM * startX + 2 * oneM * flyP * ctrlX + flyP * flyP * endX + Math.sin(t * 3.6) * 7;
+          const heroY = oneM * oneM * startY + 2 * oneM * flyP * ctrlY + flyP * flyP * endY + Math.cos(t * 3.2) * 5;
+          const heroUnit = Math.min(canvasW, canvasH) * (0.14 - flyP * 0.065);
+
+          if (Math.random() < 0.78) {
+            flameSparks.push({
+              x: heroX - heroUnit * 0.25 + (Math.random() - 0.5) * heroUnit * 0.32,
+              y: heroY + heroUnit * 0.65,
+              vx: -1.6 - Math.random() * 1.6,
+              vy: 2.2 + Math.random() * 1.8,
+              size: Math.random() < 0.22 ? 5.5 + Math.random() * 3.5 : 2.2 + Math.random() * 2.5,
+              isHeart: Math.random() < 0.18,
+              color: Math.random() < 0.3 ? '#f472b6' : Math.random() < 0.78 ? '#f6a049' : '#fef3c7',
+              alpha: 0.92,
+              life: 0,
+              maxLife: 46 + Math.random() * 24
+            });
+          }
+
+          const maxBaseH = isPortrait ? Math.min(canvasH * 0.38, canvasW * 0.68) : rect.dh * 0.52;
+          const spriteH = maxBaseH * (1 - flyP * 0.5);
+          drawFlyingMouseSprite(ctx, heroX, heroY, spriteH, Math.sin(t * 3.4) * 0.045 - flyP * 0.08, 1.0, t);
+        } else {
+          // Fallback spaziale se il JPEG non è ancora caricato
+          const grad = ctx.createRadialGradient(canvasW * 0.55, canvasH * 0.2, 20, canvasW * 0.55, canvasH * 0.35, Math.max(canvasW, canvasH));
+          grad.addColorStop(0, '#1e3a8a');
+          grad.addColorStop(0.5, '#1e1b4b');
+          grad.addColorStop(1, '#040812');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvasW, canvasH);
+
+          spaceStars.forEach((s) => {
+            drawLuminousStar(ctx, s.x, s.y, s.size, s.color, alpha * s.alpha);
+          });
+
+          const heroX = canvasW * (0.25 + flyP * 0.32);
+          const heroY = canvasH * (0.78 - flyP * 0.52);
+          drawFlyingMouseSprite(ctx, heroX, heroY, Math.min(canvasW, canvasH) * (0.34 - flyP * 0.15), -0.06, 1.0, t);
+        }
+
+        ctx.restore();
+      }
+
+      function drawMoonReunionScene(ctx, t, alpha) {
+        const isPortrait = canvasH > canvasW;
+        let sceneX = 0;
+        let sceneY = 0;
+        let sceneW = canvasW;
+        let sceneH = canvasH;
+        let floorY = canvasH * 0.87;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        if (cleanMoonBgCanvas) {
+          const rect = getCoverRect(cleanMoonBgCanvas.width, cleanMoonBgCanvas.height, canvasW, canvasH, 1.02);
+          if (isPortrait) {
+            rect.dx = canvasW * 0.5 - rect.dw * 0.54;
+          }
+          ctx.drawImage(cleanMoonBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
+          sceneX = rect.dx;
+          sceneY = rect.dy;
+          sceneW = rect.dw;
+          sceneH = rect.dh;
+          floorY = isPortrait ? canvasH * 0.87 : rect.dy + 0.915 * rect.dh;
+        } else {
+          const sky = ctx.createLinearGradient(0, 0, 0, canvasH);
+          sky.addColorStop(0, '#070f24');
+          sky.addColorStop(0.68, '#172554');
+          sky.addColorStop(1, '#c8b89a');
+          ctx.fillStyle = sky;
+          ctx.fillRect(0, 0, canvasW, canvasH);
+        }
+
+        const meetX = isPortrait ? canvasW * 0.5 : sceneX + 0.475 * sceneW;
+        const landT = clamp01((t - 7.1) / 2.25);
+        const easedLand = easeOutCubic(landT);
+        const coupleReveal = easeInOutCubic(clamp01((t - 9.2) / 0.85));
+
+        // 1. Discesa morbida del topolino astronauta verso il suolo lunare
+        if (coupleReveal < 0.99) {
+          const descStartX = isPortrait ? canvasW * 0.22 : sceneX + 0.22 * sceneW;
+          const descStartY = isPortrait ? canvasH * 0.18 : sceneY + 0.16 * sceneH;
+          const descEndX = meetX - (isPortrait ? canvasW * 0.05 : sceneW * 0.03);
+          const descEndY = floorY - (isPortrait ? canvasH * 0.2 : sceneH * 0.24);
+
+          const mx = descStartX + easedLand * (descEndX - descStartX);
+          const my = descStartY + easedLand * (descEndY - descStartY) + Math.sin(landT * Math.PI) * canvasH * 0.04;
+          const mHeight = isPortrait
+            ? Math.min(canvasH * 0.28, canvasW * 0.52) * (0.68 + easedLand * 0.32)
+            : sceneH * (0.28 + easedLand * 0.19);
+          const mRot = (1 - easedLand) * 0.26 - 0.05;
+
+          ctx.save();
+          ctx.globalAlpha = alpha * (1 - coupleReveal) * (0.15 + easedLand * 0.35);
+          ctx.fillStyle = 'rgba(10, 12, 20, 0.72)';
+          ctx.beginPath();
+          ctx.ellipse(mx, floorY - canvasH * 0.014, (isPortrait ? canvasW : sceneW) * (0.04 + easedLand * 0.06), canvasH * 0.016, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          drawFlyingMouseSprite(ctx, mx, my, mHeight, mRot, alpha * (1 - coupleReveal), t);
+
+          if (landT > 0.65 && landT < 0.98 && Math.random() < 0.65) {
+            lunarDust.push({
+              x: mx + (Math.random() - 0.5) * 70,
+              y: floorY - 8,
+              vx: (Math.random() - 0.5) * 2.4,
+              vy: -0.6 - Math.random() * 1.4,
+              r: 8 + Math.random() * 14,
+              alpha: 0.45,
+              life: 0,
+              maxLife: 40
+            });
+          }
+        }
+
+        // Lampo caldo nel momento dell'abbraccio (9.0s -> 9.95s)
+        const hugFlash = Math.sin(clamp01((t - 9.0) / 0.95) * Math.PI);
+        if (hugFlash > 0.02) {
+          const hr = Math.min(canvasW, canvasH) * (0.18 + hugFlash * 0.22);
+          const hg = ctx.createRadialGradient(meetX, floorY - canvasH * 0.24, 0, meetX, floorY - canvasH * 0.24, hr);
+          hg.addColorStop(0, `rgba(255, 245, 220, ${hugFlash * 0.72})`);
+          hg.addColorStop(0.55, `rgba(251, 113, 133, ${hugFlash * 0.28})`);
+          hg.addColorStop(1, 'rgba(251, 113, 133, 0)');
+          ctx.fillStyle = hg;
+          ctx.beginPath();
+          ctx.arc(meetX, floorY - canvasH * 0.24, hr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Apparizione morbida della coppia abbracciata reale PNG
+        if (coupleReveal > 0.01) {
+          let dh = isPortrait ? canvasH * 0.44 : sceneH * 0.6;
+          if (coupleMouseSprite) {
+            const spAspect = coupleMouseSprite.width / Math.max(1, coupleMouseSprite.height);
+            const maxCoupleW = canvasW * (isPortrait ? 0.86 : 0.72);
+            if (dh * spAspect > maxCoupleW) {
+              dh = maxCoupleW / spAspect;
+            }
+          }
+          const sway = Math.sin(Math.max(0, t - 9.2) * 1.8) * 0.016;
+          const breathe = 1 + Math.sin(Math.max(0, t - 9.2) * 2.1) * 0.008;
+
+          ctx.save();
+          ctx.globalAlpha = alpha * coupleReveal * 0.5;
+          ctx.fillStyle = 'rgba(8, 10, 18, 0.78)';
+          ctx.beginPath();
+          ctx.ellipse(meetX, floorY - canvasH * 0.012, Math.min(canvasW * 0.34, dh * 0.46), canvasH * 0.02, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (coupleMouseSprite) {
+            const aspect = coupleMouseSprite.width / Math.max(1, coupleMouseSprite.height);
+            const dw = dh * aspect;
+            ctx.save();
+            ctx.globalAlpha = alpha * coupleReveal;
+            ctx.translate(meetX, floorY);
+            ctx.rotate(sway);
+            ctx.scale(breathe, breathe);
+            ctx.drawImage(coupleMouseSprite, -dw * 0.5, -dh, dw, dh);
+            ctx.restore();
+          }
+
+          // Cuoricini e stelle che salgono dolcemente verso la Terra
+          if (Math.random() < 0.16) {
+            reunionHearts.push({
+              x: meetX + (Math.random() - 0.5) * Math.min(canvasW * 0.35, 160),
+              y: floorY - dh * 0.78,
+              vx: (Math.random() - 0.5) * 0.7,
+              vy: -1.1 - Math.random() * 1.2,
+              size: 7 + Math.random() * 8,
+              color: Math.random() < 0.7 ? '#fb7185' : '#fda4af',
+              alpha: 0.95,
+              life: 0,
+              maxLife: 110 + Math.random() * 40
+            });
+          }
+        }
+
+        ctx.restore();
+      }
+
+      function updateAndDrawParticles(ctx) {
+        // Scintille dei razzi
+        for (let i = flameSparks.length - 1; i >= 0; i--) {
+          const p = flameSparks[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life++;
+          const a = p.alpha * (1 - p.life / p.maxLife);
+          if (a <= 0.01 || p.life >= p.maxLife) {
+            flameSparks.splice(i, 1);
+            continue;
+          }
+          if (p.isHeart) {
+            drawPainterlyHeart(ctx, p.x, p.y, p.size, p.color, a);
+          } else {
+            drawLuminousStar(ctx, p.x, p.y, p.size, p.color, a);
+          }
+        }
+
+        // Polvere lunare all'atterraggio
+        for (let i = lunarDust.length - 1; i >= 0; i--) {
+          const d = lunarDust[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          d.r += 0.35;
+          d.life++;
+          const a = d.alpha * (1 - d.life / d.maxLife);
+          if (a <= 0.01 || d.life >= d.maxLife) {
+            lunarDust.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = a;
+          ctx.fillStyle = '#e7dcc8';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Cuoricini dell'incontro finale
+        for (let i = reunionHearts.length - 1; i >= 0; i--) {
+          const h = reunionHearts[i];
+          h.x += h.vx + Math.sin(h.life * 0.07) * 0.45;
+          h.y += h.vy;
+          h.life++;
+          const a = h.alpha * (1 - h.life / h.maxLife);
+          if (a <= 0.01 || h.life >= h.maxLife) {
+            reunionHearts.splice(i, 1);
+            continue;
+          }
+          drawPainterlyHeart(ctx, h.x, h.y, h.size, h.color, a);
+        }
+      }
+
+      function finaleLoop(now) {
+        if (!finaleRunning || !finaleCtx) return;
+        const t = (now - finaleStartTime) / 1000;
+        finaleCtx.clearRect(0, 0, canvasW, canvasH);
+
+        // Didascalie poetiche sincronizzate agli atti del viaggio
+        if (t < 2.5) {
+          setFinaleCaption('Un piccolo passo dalla spiaggia verso la tua luce…');
+        } else if (t < 7.0) {
+          setFinaleCaption('Attraversando stelle, silenzi e costellazioni…');
+        } else if (t < 9.2) {
+          setFinaleCaption('Fino a raggiungere la tua Luna…');
+        } else {
+          setFinaleCaption('…dove tutte le tue fasi diventano casa.');
+        }
+
+        // Crossfade fluido tra i 3 atti
+        if (t < 3.1) {
+          const aTakeoff = t < 2.3 ? 1 : clamp01(1 - (t - 2.3) / 0.8);
+          drawTakeoffScene(finaleCtx, t, aTakeoff);
+        }
+
+        if (t >= 2.3 && t < 7.9) {
+          const fadeIn = clamp01((t - 2.3) / 0.8);
+          const fadeOut = t > 7.1 ? clamp01(1 - (t - 7.1) / 0.8) : 1;
+          drawSpaceVoyageScene(finaleCtx, t, Math.min(fadeIn, fadeOut));
+        }
+
+        if (t >= 7.1) {
+          const aMoon = clamp01((t - 7.1) / 0.8);
+          drawMoonReunionScene(finaleCtx, t, aMoon);
+        }
+
+        updateAndDrawParticles(finaleCtx);
+
+        // Dopo 13.5 secondi apre dolcemente la dedica finale (mantenendo lo sfondo animato)
+        if (t >= 13.5 && !finalModalTriggered) {
+          finalModalTriggered = true;
+          hideFinaleHud();
+          openFinalModal();
+        }
+
+        finaleRafId = requestAnimationFrame(finaleLoop);
+      }
+
+      function startFinaleAnimation() {
+        if (!finaleCanvas) return;
+        closeDedicationModal();
+        document.getElementById('final-modal')?.classList.remove('is-open');
+
         resizeFinaleCanvas();
         initVoyageBackdropStars();
-      }
-    });
+        flameSparks = [];
+        lunarDust = [];
+        reunionHearts = [];
+        finalModalTriggered = false;
+        finaleRunning = true;
+        finaleStartTime = performance.now();
 
-    window.addEventListener('orientationchange', () => {
-      setTimeout(() => {
+        finaleCanvas.classList.add('active');
+        document.getElementById('finale-controls')?.classList.add('active');
+
+        if (finaleRafId) cancelAnimationFrame(finaleRafId);
+        finaleRafId = requestAnimationFrame(finaleLoop);
+      }
+
+      function stopFinaleAnimation() {
+        finaleRunning = false;
+        if (finaleRafId) {
+          cancelAnimationFrame(finaleRafId);
+          finaleRafId = null;
+        }
+        if (finaleCanvas) finaleCanvas.classList.remove('active');
+        hideFinaleHud();
+      }
+
+      function skipToFinalDedication() {
+        finalModalTriggered = true;
+        hideFinaleHud();
+        openFinalModal();
+      }
+
+      function replayFinaleAnimation() {
+        startFinaleAnimation();
+      }
+
+      window.addEventListener('resize', () => {
         if (finaleRunning) {
           resizeFinaleCanvas();
           initVoyageBackdropStars();
         }
-      }, 220);
-    });
-<!-- ... existing code ... -->
-      if (cleanSpaceBgCanvas) {
-        // Usa lo sfondo reale pulito (topolino rimosso) con leggero zoom cinematografico verso la Luna
-        const isPortrait = canvasH > canvasW;
-        const zoom = 1.0 + flyP * 0.075;
-        const rect = getCoverRect(cleanSpaceBgCanvas.width, cleanSpaceBgCanvas.height, canvasW, canvasH, zoom);
-        // Su smartphone verticale centra l'inquadratura sul fulcro della Luna (x = 0.56)
-        if (isPortrait) {
-          rect.dx = canvasW * 0.54 - rect.dw * 0.56;
-        }
-        ctx.drawImage(cleanSpaceBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
+      });
 
-        // Stelle scintillanti soffuse in parallasse sopra la vetrata spaziale
-        spaceStars.forEach((s) => {
-          s.x -= s.speed * 0.8;
-          s.y += s.speed * 0.55;
-          if (s.x < -16) s.x = canvasW + 16;
-          if (s.y > canvasH + 16) s.y = -16;
-          drawLuminousStar(ctx, s.x, s.y, s.size * 0.72, s.color, alpha * s.alpha * 0.65);
-        });
+      window.addEventListener('orientationchange', () => {
+        setTimeout(() => {
+          if (finaleRunning) {
+            resizeFinaleCanvas();
+            initVoyageBackdropStars();
+          }
+        }, 220);
+      });
 
-        ctx.globalAlpha = alpha;
+      /* =====================================================================
+      * 5. SFONDO MOSAICO NOTTURNO A VETRATA DIETRO LA PAGINA
+      * ===================================================================== */
+      (function initStainedBackdrop() {
+        const bgCanvas = document.getElementById('stained-backdrop');
+        if (!bgCanvas) return;
+        const ctx = bgCanvas.getContext('2d');
+        let w = 0;
+        let h = 0;
+        let stars = [];
 
-        // Bagliore morbido attorno alla Luna reale in Image 1 (0.581, 0.178)
-        const moonScreenX = rect.dx + 0.581 * rect.dw;
-        const moonScreenY = rect.dy + 0.178 * rect.dh;
-        const moonGlowR = rect.dw * (0.095 + Math.sin(t * 2.4) * 0.008);
-        const mHalo = ctx.createRadialGradient(moonScreenX, moonScreenY, moonGlowR * 0.35, moonScreenX, moonScreenY, moonGlowR * 1.9);
-        mHalo.addColorStop(0, 'rgba(255, 250, 232, 0.36)');
-        mHalo.addColorStop(0.55, 'rgba(235, 208, 148, 0.14)');
-        mHalo.addColorStop(1, 'rgba(235, 208, 148, 0)');
-        ctx.fillStyle = mHalo;
-        ctx.beginPath();
-        ctx.arc(moonScreenX, moonScreenY, moonGlowR * 1.9, 0, Math.PI * 2);
-        ctx.fill();
+        function resize() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          bgCanvas.width = Math.round(w * dpr);
+          bgCanvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Traiettoria adattiva: sempre dentro lo schermo sia su desktop sia su smartphone verticale
-        const startX = isPortrait ? canvasW * 0.24 : rect.dx + 0.31 * rect.dw;
-        const startY = isPortrait ? canvasH * 0.82 : rect.dy + 0.82 * rect.dh;
-        const ctrlX = isPortrait ? canvasW * 0.38 : rect.dx + 0.42 * rect.dw;
-        const ctrlY = isPortrait ? canvasH * 0.54 : rect.dy + 0.56 * rect.dh;
-        const endX = isPortrait ? Math.min(canvasW * 0.64, moonScreenX) : rect.dx + 0.56 * rect.dw;
-        const endY = isPortrait ? Math.max(canvasH * 0.24, moonScreenY + 42) : rect.dy + 0.25 * rect.dh;
-
-        const oneM = 1 - flyP;
-        const heroX = oneM * oneM * startX + 2 * oneM * flyP * ctrlX + flyP * flyP * endX + Math.sin(t * 3.6) * 7;
-        const heroY = oneM * oneM * startY + 2 * oneM * flyP * ctrlY + flyP * flyP * endY + Math.cos(t * 3.2) * 5;
-        const heroUnit = Math.min(canvasW, canvasH) * (0.14 - flyP * 0.065);
-
-        if (Math.random() < 0.78) {
-          flameSparks.push({
-            x: heroX - heroUnit * 0.25 + (Math.random() - 0.5) * heroUnit * 0.32,
-            y: heroY + heroUnit * 0.65,
-            vx: -1.6 - Math.random() * 1.6,
-            vy: 2.2 + Math.random() * 1.8,
-            size: Math.random() < 0.22 ? 5.5 + Math.random() * 3.5 : 2.2 + Math.random() * 2.5,
-            isHeart: Math.random() < 0.18,
-            color: Math.random() < 0.3 ? '#f472b6' : Math.random() < 0.78 ? '#f6a049' : '#fef3c7',
-            alpha: 0.92,
-            life: 0,
-            maxLife: 46 + Math.random() * 24
-          });
-        }
-
-        if (flyMouseSprite) {
-          const maxBaseH = isPortrait ? Math.min(canvasH * 0.38, canvasW * 0.68) : rect.dh * 0.52;
-          const spriteH = maxBaseH * (1 - flyP * 0.5);
-          drawFlyingMouseSprite(
-            ctx,
-            heroX,
-            heroY,
-            spriteH,
-            Math.sin(t * 3.4) * 0.045 - flyP * 0.08,
-            1.0,
-            t
-          );
-        } else {
-<!-- ... existing code ... -->
-      const isPortrait = canvasH > canvasW;
-
-      if (cleanMoonBgCanvas) {
-        const rect = getCoverRect(cleanMoonBgCanvas.width, cleanMoonBgCanvas.height, canvasW, canvasH, 1.02);
-        if (isPortrait) {
-          // Centra il paesaggio lunare sulla Terra e sulla zona dell'incontro
-          rect.dx = canvasW * 0.5 - rect.dw * 0.54;
-        }
-        ctx.drawImage(cleanMoonBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
-        sceneX = rect.dx;
-        sceneY = rect.dy;
-        sceneW = rect.dw;
-        sceneH = rect.dh;
-        floorY = isPortrait ? canvasH * 0.87 : rect.dy + 0.915 * rect.dh;
-<!-- ... existing code ... -->
-      const meetX = isPortrait ? canvasW * 0.5 : sceneX + 0.475 * sceneW;
-      const landT = clamp01((t - 7.1) / 2.25);
-      const easedLand = easeOutCubic(landT);
-      const coupleReveal = easeInOutCubic(clamp01((t - 9.2) / 0.85));
-      const met = t >= 9.35;
-
-      // 1. Discesa morbida del topolino astronauta reale dal cielo verso il punto d'incontro
-      if (coupleReveal < 0.99) {
-        const descStartX = isPortrait ? canvasW * 0.22 : sceneX + 0.22 * sceneW;
-        const descStartY = isPortrait ? canvasH * 0.18 : sceneY + 0.16 * sceneH;
-        const descEndX = meetX - (isPortrait ? canvasW * 0.05 : sceneW * 0.03);
-        const descEndY = floorY - (isPortrait ? canvasH * 0.2 : sceneH * 0.24);
-
-        const mx = descStartX + easedLand * (descEndX - descStartX);
-        const my = descStartY + easedLand * (descEndY - descStartY) + Math.sin(landT * Math.PI) * canvasH * 0.04;
-        const mHeight = isPortrait
-          ? Math.min(canvasH * 0.28, canvasW * 0.52) * (0.68 + easedLand * 0.32)
-          : sceneH * (0.28 + easedLand * 0.19);
-        const mRot = (1 - easedLand) * 0.26 - 0.05;
-
-        // Ombra che si avvicina e si scurisce man mano che scende sul suolo lunare
-        ctx.save();
-        ctx.globalAlpha = alpha * (1 - coupleReveal) * (0.15 + easedLand * 0.35);
-        ctx.fillStyle = 'rgba(10, 12, 20, 0.72)';
-        ctx.beginPath();
-        ctx.ellipse(mx, floorY - canvasH * 0.014, (isPortrait ? canvasW : sceneW) * (0.04 + easedLand * 0.06), canvasH * 0.016, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-<!-- ... existing code ... -->
-      // 2. Apparizione morbida della coppia abbracciata reale PNG (coupleMouseSprite)
-      if (coupleReveal > 0.01) {
-        let dh = isPortrait ? canvasH * 0.44 : sceneH * 0.60;
-        if (coupleMouseSprite) {
-          const spAspect = coupleMouseSprite.width / Math.max(1, coupleMouseSprite.height);
-          const maxCoupleW = canvasW * (isPortrait ? 0.86 : 0.72);
-          if (dh * spAspect > maxCoupleW) {
-            dh = maxCoupleW / spAspect;
+          stars = [];
+          const colors = ['#fef3c7', '#bae6fd', '#e9d5ff', '#fecdd3'];
+          for (let i = 0; i < 42; i++) {
+            stars.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 1 + Math.random() * 2,
+              phase: Math.random() * Math.PI * 2,
+              speed: 0.008 + Math.random() * 0.018,
+              color: colors[i % colors.length]
+            });
           }
         }
-        const sway = Math.sin(Math.max(0, t - 9.2) * 1.8) * 0.016;
-        const breathe = 1 + Math.sin(Math.max(0, t - 9.2) * 2.1) * 0.008;
 
-        // Ombra morbida sotto i piedi della coppia sulla Luna
-        ctx.save();
-        ctx.globalAlpha = alpha * coupleReveal * 0.5;
-        ctx.fillStyle = 'rgba(8, 10, 18, 0.78)';
-        ctx.beginPath();
-        ctx.ellipse(meetX, floorY - canvasH * 0.012, Math.min(canvasW * 0.34, dh * 0.46), canvasH * 0.02, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-<!-- ... existing code ... -->
-      window.addEventListener('resize', resize);
-      window.addEventListener('orientationchange', () => setTimeout(resize, 220));
-      window.addEventListener('load', () => {
-        resize();
-        requestAnimationFrame(draw);
-      });
-    })();
-  </script>
-</body>
-</html>
+        function draw() {
+          ctx.clearRect(0, 0, w, h);
+
+          // Reticolo discreto a piombo da vetrata notturna
+          ctx.save();
+          ctx.strokeStyle = 'rgba(4, 8, 18, 0.55)';
+          ctx.lineWidth = 1.4;
+          const cx = w * 0.5;
+          const cy = -h * 0.1;
+          const rays = 14;
+          for (let i = 0; i <= rays; i++) {
+            const ang = (Math.PI * i) / rays;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.cos(ang) * Math.max(w, h) * 1.4, cy + Math.sin(ang) * Math.max(w, h) * 1.4);
+            ctx.stroke();
+          }
+          for (let r = 220; r < Math.max(w, h) * 1.3; r += 210) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Stelle-gemme che respirano dolcemente
+          stars.forEach((s) => {
+            s.phase += s.speed;
+            const a = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.65;
+            drawLuminousStar(ctx, s.x, s.y, s.r, s.color, a);
+          });
+
+          requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('orientationchange', () => setTimeout(resize, 220));
+        window.addEventListener('load', () => {
+          resize();
+          requestAnimationFrame(draw);
+        });
+      })();
+    </script>
+  </body>
+  </html>
