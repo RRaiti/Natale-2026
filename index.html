@@ -1,0 +1,418 @@
+<!-- ... existing code ... -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Le Tre Fasi della Tua Luna</title>
+<!-- ... existing code ... -->
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 6%, rgba(19, 44, 78, 0.92) 0%, rgba(9, 18, 34, 0.98) 54%, #040812 100%);
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    button,
+    label,
+    .ray-hotspot,
+    #mouse-hotspot {
+      touch-action: manipulation;
+    }
+<!-- ... existing code ... -->
+    @media (max-width: 640px) {
+      .stained-arch-panel {
+        border-radius: 92px 92px 22px 22px;
+      }
+    }
+
+    /* Su dispositivi touch evita che i tooltip hover restino bloccati dopo il tap */
+    @media (hover: none) {
+      .ray-hotspot:hover .ray-tooltip {
+        opacity: 0;
+      }
+    }
+<!-- ... existing code ... -->
+    #finale-controls {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: max(14px, env(safe-area-inset-right));
+      z-index: 52;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    #finale-controls.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    #finale-caption {
+      position: fixed;
+      left: 50%;
+      bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+      transform: translateX(-50%) translateY(10px);
+      z-index: 52;
+      opacity: 0;
+      pointer-events: none;
+      width: max-content;
+      max-width: calc(100vw - 24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+<!-- ... existing code ... -->
+        <!-- LUNA CRESCENTE (in alto a sinistra della Luna) -->
+        <g
+          id="ray-group-0"
+          class="ray-hotspot"
+          data-ray="blue"
+          role="button"
+          tabindex="0"
+          aria-label="Luna Crescente: Professionalità ed affidabilità"
+          onclick="openDedication(0)"
+          onkeydown="handleRayKeydown(event, 0)"
+        >
+          <polygon
+            class="ray-polygon"
+            points="855,155 572,102 580,0 772,0 855,108"
+          />
+          <!-- Area touch estesa per smartphone -->
+          <circle cx="725" cy="92" r="58" fill="transparent" />
+          <g id="ray-guide-0">
+<!-- ... existing code ... -->
+        <!-- LUNA PIENA (in alto a destra della Luna) -->
+        <g
+          id="ray-group-2"
+          class="ray-hotspot"
+          data-ray="red"
+          role="button"
+          tabindex="0"
+          aria-label="Luna Piena: Appassionata e passionale"
+          onclick="openDedication(2)"
+          onkeydown="handleRayKeydown(event, 2)"
+        >
+          <polygon
+            class="ray-polygon"
+            points="965,94 1018,0 1148,0 1002,120"
+          />
+          <!-- Area touch estesa per smartphone -->
+          <circle cx="1035" cy="52" r="58" fill="transparent" />
+          <g id="ray-guide-2">
+<!-- ... existing code ... -->
+        <!-- LUNA NUOVA (a destra/basso-destra della Luna) -->
+        <g
+          id="ray-group-1"
+          class="ray-hotspot"
+          data-ray="violet"
+          role="button"
+          tabindex="0"
+          aria-label="Luna Nuova: Introspettiva ed inaspettata"
+          onclick="openDedication(1)"
+          onkeydown="handleRayKeydown(event, 1)"
+        >
+          <polygon
+            class="ray-polygon"
+            points="1008,184 1172,212 1146,262 1005,216"
+          />
+          <!-- Area touch estesa per smartphone -->
+          <circle cx="1088" cy="222" r="58" fill="transparent" />
+          <g id="ray-guide-1">
+<!-- ... existing code ... -->
+    <!-- PANNELLO CENTRALE AD ARCO / MEDAGLIONE A VETRATA -->
+    <div class="overlay-panel stained-arch-panel relative z-10 w-full max-w-[600px] px-5 sm:px-11 pt-6 sm:pt-11 pb-7 sm:pb-10 text-center my-auto">
+      <!-- Riflesso luminoso animato sul vetro -->
+      <div class="light-sheen-layer"></div>
+<!-- ... existing code ... -->
+      <!-- ROSONE LUNARE A VETRATA IN ALTO NELL'ARCO -->
+      <div class="relative z-10 flex justify-center mb-3 sm:mb-4">
+        <svg class="w-24 h-24 sm:w-32 sm:h-32 drop-shadow-[0_0_24px_rgba(235,208,148,0.45)]" viewBox="0 0 140 140" aria-hidden="true">
+<!-- ... existing code ... -->
+        <div class="space-y-3 sm:space-y-3.5 font-poetic text-[17px] sm:text-[21px] text-slate-100/95 leading-relaxed mb-6 sm:mb-7">
+          <p>
+            La Luna non cambia mai davvero: resta sempre lo stesso corpo celeste, anche quando nel cielo sembra trasformarsi.
+          </p>
+<!-- ... existing code ... -->
+    const ASSET_SLOTS = [
+      {
+        key: 'beachBg',
+        label: '1. Sfondo Mare',
+        inputId: 'imgUploadBeachBg',
+        candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq.jpeg', './1_mare.jpeg', './1_mare.jpg']
+      },
+      {
+        key: 'beachMouse',
+        label: '2. Topolino Spiaggia',
+        inputId: 'imgUploadBeachMouse',
+        candidates: ['./Gemini_Generated_Image_nbdquynbdquynbdq (1).png', './2_topolino.png', './topolino_spiaggia.png']
+      },
+      {
+        key: 'spaceBg',
+        label: '3. Sfondo Spazio',
+        inputId: 'imgUploadSpaceBg',
+        candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm.jpeg', './3_spazio.jpeg', './2_spazio_sfondo.jpg']
+      },
+      {
+        key: 'flyMouse',
+        label: '4. Topolino Astronauta',
+        inputId: 'imgUploadFlyMouse',
+        candidates: ['./Gemini_Generated_Image_8dgmi98dgmi98dgm (1).png', './4_astronauta.png', './topolino_volo.png']
+      },
+      {
+        key: 'moonBg',
+        label: '5. Sfondo Luna',
+        inputId: 'imgUploadMoonBg',
+        candidates: ['./Gemini_Generated_Image_txecd5txecd5txec.jpeg', './5_luna.jpeg', './3_luna_sfondo.jpg']
+      },
+      {
+        key: 'coupleMouse',
+        label: '6. Coppia Abbracciata',
+        inputId: 'imgUploadCoupleMouse',
+        candidates: ['./Gemini_Generated_Image_txecd5txecd5txec (1).png', './6_coppia.png', './coppia_abbraccio.png']
+      }
+    ];
+
+    let isManualUpload = false;
+    let autoLoadRemaining = ASSET_SLOTS.length;
+    const objectUrls = {};
+    const loadedState = {
+      beachBg: false,
+      beachMouse: false,
+      spaceBg: false,
+      flyMouse: false,
+      moonBg: false,
+      coupleMouse: false
+    };
+<!-- ... existing code ... -->
+      if (count === 6) {
+        if (uploadBar) uploadBar.classList.add('hidden');
+        if (changePhotoBtn) {
+          if (isManualUpload) changePhotoBtn.classList.remove('hidden');
+          else changePhotoBtn.classList.add('hidden');
+        }
+      } else if (autoLoadRemaining <= 0 || isManualUpload) {
+        if (uploadBar) uploadBar.classList.remove('hidden');
+        if (changePhotoBtn && isManualUpload) changePhotoBtn.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Scontorna un'immagine PNG/JPEG rimuovendo lo sfondo bianco dai soli bordi esterni
+     * (preservando la tuta bianca all'interno dei contorni a china) e ritaglia sul bounding box.
+     * Ridimensiona a max 1024px per prestazioni istantanee anche su smartphone.
+     */
+    function extractCutoutSprite(img) {
+      const rawW = img.naturalWidth || img.width;
+      const rawH = img.naturalHeight || img.height;
+      const maxDim = 1024;
+      const scaleDown = Math.min(1, maxDim / Math.max(1, rawW, rawH));
+      const w = Math.max(1, Math.round(rawW * scaleDown));
+      const h = Math.max(1, Math.round(rawH * scaleDown));
+
+      const tmp = document.createElement('canvas');
+      tmp.width = w;
+      tmp.height = h;
+      const tCtx = tmp.getContext('2d', { willReadFrequently: true });
+      tCtx.drawImage(img, 0, 0, w, h);
+<!-- ... existing code ... -->
+    // Tentativo di caricamento automatico dei 6 file nella stessa cartella
+    function tryAutoLoadSlot(slot, candidateIdx) {
+      if (candidateIdx >= slot.candidates.length) {
+        autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
+        refreshUploadUi();
+        return;
+      }
+      const src = slot.candidates[candidateIdx];
+      const img = new Image();
+      img.onload = () => {
+        autoLoadRemaining = Math.max(0, autoLoadRemaining - 1);
+        if (!loadedState[slot.key]) {
+          applyLoadedAsset(slot.key, img, src);
+        } else {
+          refreshUploadUi();
+        }
+      };
+      img.onerror = () => tryAutoLoadSlot(slot, candidateIdx + 1);
+      img.src = src;
+    }
+
+    ASSET_SLOTS.forEach((slot) => tryAutoLoadSlot(slot, 0));
+<!-- ... existing code ... -->
+    window.addEventListener('resize', () => {
+      if (finaleRunning) {
+        resizeFinaleCanvas();
+        initVoyageBackdropStars();
+      }
+    });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        if (finaleRunning) {
+          resizeFinaleCanvas();
+          initVoyageBackdropStars();
+        }
+      }, 220);
+    });
+<!-- ... existing code ... -->
+      if (cleanSpaceBgCanvas) {
+        // Usa lo sfondo reale pulito (topolino rimosso) con leggero zoom cinematografico verso la Luna
+        const isPortrait = canvasH > canvasW;
+        const zoom = 1.0 + flyP * 0.075;
+        const rect = getCoverRect(cleanSpaceBgCanvas.width, cleanSpaceBgCanvas.height, canvasW, canvasH, zoom);
+        // Su smartphone verticale centra l'inquadratura sul fulcro della Luna (x = 0.56)
+        if (isPortrait) {
+          rect.dx = canvasW * 0.54 - rect.dw * 0.56;
+        }
+        ctx.drawImage(cleanSpaceBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
+
+        // Stelle scintillanti soffuse in parallasse sopra la vetrata spaziale
+        spaceStars.forEach((s) => {
+          s.x -= s.speed * 0.8;
+          s.y += s.speed * 0.55;
+          if (s.x < -16) s.x = canvasW + 16;
+          if (s.y > canvasH + 16) s.y = -16;
+          drawLuminousStar(ctx, s.x, s.y, s.size * 0.72, s.color, alpha * s.alpha * 0.65);
+        });
+
+        ctx.globalAlpha = alpha;
+
+        // Bagliore morbido attorno alla Luna reale in Image 1 (0.581, 0.178)
+        const moonScreenX = rect.dx + 0.581 * rect.dw;
+        const moonScreenY = rect.dy + 0.178 * rect.dh;
+        const moonGlowR = rect.dw * (0.095 + Math.sin(t * 2.4) * 0.008);
+        const mHalo = ctx.createRadialGradient(moonScreenX, moonScreenY, moonGlowR * 0.35, moonScreenX, moonScreenY, moonGlowR * 1.9);
+        mHalo.addColorStop(0, 'rgba(255, 250, 232, 0.36)');
+        mHalo.addColorStop(0.55, 'rgba(235, 208, 148, 0.14)');
+        mHalo.addColorStop(1, 'rgba(235, 208, 148, 0)');
+        ctx.fillStyle = mHalo;
+        ctx.beginPath();
+        ctx.arc(moonScreenX, moonScreenY, moonGlowR * 1.9, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Traiettoria adattiva: sempre dentro lo schermo sia su desktop sia su smartphone verticale
+        const startX = isPortrait ? canvasW * 0.24 : rect.dx + 0.31 * rect.dw;
+        const startY = isPortrait ? canvasH * 0.82 : rect.dy + 0.82 * rect.dh;
+        const ctrlX = isPortrait ? canvasW * 0.38 : rect.dx + 0.42 * rect.dw;
+        const ctrlY = isPortrait ? canvasH * 0.54 : rect.dy + 0.56 * rect.dh;
+        const endX = isPortrait ? Math.min(canvasW * 0.64, moonScreenX) : rect.dx + 0.56 * rect.dw;
+        const endY = isPortrait ? Math.max(canvasH * 0.24, moonScreenY + 42) : rect.dy + 0.25 * rect.dh;
+
+        const oneM = 1 - flyP;
+        const heroX = oneM * oneM * startX + 2 * oneM * flyP * ctrlX + flyP * flyP * endX + Math.sin(t * 3.6) * 7;
+        const heroY = oneM * oneM * startY + 2 * oneM * flyP * ctrlY + flyP * flyP * endY + Math.cos(t * 3.2) * 5;
+        const heroUnit = Math.min(canvasW, canvasH) * (0.14 - flyP * 0.065);
+
+        if (Math.random() < 0.78) {
+          flameSparks.push({
+            x: heroX - heroUnit * 0.25 + (Math.random() - 0.5) * heroUnit * 0.32,
+            y: heroY + heroUnit * 0.65,
+            vx: -1.6 - Math.random() * 1.6,
+            vy: 2.2 + Math.random() * 1.8,
+            size: Math.random() < 0.22 ? 5.5 + Math.random() * 3.5 : 2.2 + Math.random() * 2.5,
+            isHeart: Math.random() < 0.18,
+            color: Math.random() < 0.3 ? '#f472b6' : Math.random() < 0.78 ? '#f6a049' : '#fef3c7',
+            alpha: 0.92,
+            life: 0,
+            maxLife: 46 + Math.random() * 24
+          });
+        }
+
+        if (flyMouseSprite) {
+          const maxBaseH = isPortrait ? Math.min(canvasH * 0.38, canvasW * 0.68) : rect.dh * 0.52;
+          const spriteH = maxBaseH * (1 - flyP * 0.5);
+          drawFlyingMouseSprite(
+            ctx,
+            heroX,
+            heroY,
+            spriteH,
+            Math.sin(t * 3.4) * 0.045 - flyP * 0.08,
+            1.0,
+            t
+          );
+        } else {
+<!-- ... existing code ... -->
+      const isPortrait = canvasH > canvasW;
+
+      if (cleanMoonBgCanvas) {
+        const rect = getCoverRect(cleanMoonBgCanvas.width, cleanMoonBgCanvas.height, canvasW, canvasH, 1.02);
+        if (isPortrait) {
+          // Centra il paesaggio lunare sulla Terra e sulla zona dell'incontro
+          rect.dx = canvasW * 0.5 - rect.dw * 0.54;
+        }
+        ctx.drawImage(cleanMoonBgCanvas, rect.dx, rect.dy, rect.dw, rect.dh);
+        sceneX = rect.dx;
+        sceneY = rect.dy;
+        sceneW = rect.dw;
+        sceneH = rect.dh;
+        floorY = isPortrait ? canvasH * 0.87 : rect.dy + 0.915 * rect.dh;
+<!-- ... existing code ... -->
+      const meetX = isPortrait ? canvasW * 0.5 : sceneX + 0.475 * sceneW;
+      const landT = clamp01((t - 7.1) / 2.25);
+      const easedLand = easeOutCubic(landT);
+      const coupleReveal = easeInOutCubic(clamp01((t - 9.2) / 0.85));
+      const met = t >= 9.35;
+
+      // 1. Discesa morbida del topolino astronauta reale dal cielo verso il punto d'incontro
+      if (coupleReveal < 0.99) {
+        const descStartX = isPortrait ? canvasW * 0.22 : sceneX + 0.22 * sceneW;
+        const descStartY = isPortrait ? canvasH * 0.18 : sceneY + 0.16 * sceneH;
+        const descEndX = meetX - (isPortrait ? canvasW * 0.05 : sceneW * 0.03);
+        const descEndY = floorY - (isPortrait ? canvasH * 0.2 : sceneH * 0.24);
+
+        const mx = descStartX + easedLand * (descEndX - descStartX);
+        const my = descStartY + easedLand * (descEndY - descStartY) + Math.sin(landT * Math.PI) * canvasH * 0.04;
+        const mHeight = isPortrait
+          ? Math.min(canvasH * 0.28, canvasW * 0.52) * (0.68 + easedLand * 0.32)
+          : sceneH * (0.28 + easedLand * 0.19);
+        const mRot = (1 - easedLand) * 0.26 - 0.05;
+
+        // Ombra che si avvicina e si scurisce man mano che scende sul suolo lunare
+        ctx.save();
+        ctx.globalAlpha = alpha * (1 - coupleReveal) * (0.15 + easedLand * 0.35);
+        ctx.fillStyle = 'rgba(10, 12, 20, 0.72)';
+        ctx.beginPath();
+        ctx.ellipse(mx, floorY - canvasH * 0.014, (isPortrait ? canvasW : sceneW) * (0.04 + easedLand * 0.06), canvasH * 0.016, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+<!-- ... existing code ... -->
+      // 2. Apparizione morbida della coppia abbracciata reale PNG (coupleMouseSprite)
+      if (coupleReveal > 0.01) {
+        let dh = isPortrait ? canvasH * 0.44 : sceneH * 0.60;
+        if (coupleMouseSprite) {
+          const spAspect = coupleMouseSprite.width / Math.max(1, coupleMouseSprite.height);
+          const maxCoupleW = canvasW * (isPortrait ? 0.86 : 0.72);
+          if (dh * spAspect > maxCoupleW) {
+            dh = maxCoupleW / spAspect;
+          }
+        }
+        const sway = Math.sin(Math.max(0, t - 9.2) * 1.8) * 0.016;
+        const breathe = 1 + Math.sin(Math.max(0, t - 9.2) * 2.1) * 0.008;
+
+        // Ombra morbida sotto i piedi della coppia sulla Luna
+        ctx.save();
+        ctx.globalAlpha = alpha * coupleReveal * 0.5;
+        ctx.fillStyle = 'rgba(8, 10, 18, 0.78)';
+        ctx.beginPath();
+        ctx.ellipse(meetX, floorY - canvasH * 0.012, Math.min(canvasW * 0.34, dh * 0.46), canvasH * 0.02, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+<!-- ... existing code ... -->
+      window.addEventListener('resize', resize);
+      window.addEventListener('orientationchange', () => setTimeout(resize, 220));
+      window.addEventListener('load', () => {
+        resize();
+        requestAnimationFrame(draw);
+      });
+    })();
+  </script>
+</body>
+</html>
