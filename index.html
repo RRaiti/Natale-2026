@@ -728,14 +728,9 @@
 
     <!-- Intestazione compatta -->
     <header class="flex items-center justify-between gap-3 mb-3 px-1">
-      <div>
-        <h2 class="font-serif-title text-base sm:text-xl text-amber-100 tracking-wider">
-          Tre sfaccettature della Topa
-        </h2>
-        <p id="progress-hint" class="text-xs sm:text-sm text-slate-300/85">
-          Tocca i tre raggi colorati della Luna per svelare ciascuna dedica
-        </p>
-      </div>
+      <p id="progress-hint" class="text-xs sm:text-sm text-slate-300/85">
+        Tocca i tre raggi colorati della Luna per svelare ciascuna dedica
+      </p>
       <button
         type="button"
         onclick="openIntro()"
@@ -895,13 +890,6 @@
           </g>
         </g>
       </svg>
-
-      <!-- Fascia poetica traslucida sul mare (desktop) -->
-      <div class="hidden md:block absolute bottom-3 right-3 z-10 max-w-md px-4 py-2.5 rounded-2xl bg-slate-950/65 border border-amber-200/20 backdrop-blur-md pointer-events-none">
-        <p class="font-poetic italic text-sm text-amber-50/90 leading-snug">
-          «La Luna non cambia mai davvero: resta sempre lo stesso corpo celeste, anche quando nel cielo sembra trasformarsi.»
-        </p>
-      </div>
     </section>
 
     <!-- ================================================================= -->
@@ -965,15 +953,6 @@
         </div>
       </button>
     </section>
-
-    <!-- PULSANTE SBLOCCATO PER AVVIARE IL VIAGGIO DEL TOPOLINO -->
-    <div id="unlock-cta-wrap" class="hidden mt-5 text-center">
-      <button type="button" onclick="startLunarVoyage()" class="gem-button">
-        <span>✨</span>
-        <span>Accompagna il topolino sulla Luna</span>
-        <span>🚀</span>
-      </button>
-    </div>
   </main>
 
   <!-- =================================================================== -->
@@ -1052,6 +1031,58 @@
   <div id="finale-caption">
     <div class="px-5 py-2.5 rounded-full bg-slate-950/75 border border-amber-200/35 backdrop-blur-md shadow-xl text-center">
       <p id="finale-caption-text" class="font-poetic italic text-base sm:text-xl text-amber-50"></p>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODALE DEDICA FINALE SULLA LUNA                                     -->
+  <!-- =================================================================== -->
+  <div id="final-modal" class="modal-backdrop" style="z-index: 60;" role="dialog" aria-modal="true" aria-labelledby="final-modal-title" onclick="if(event.target===this)closeFinalModal()">
+    <div class="modal-card stained-arch-panel w-full max-w-xl px-6 sm:px-10 pt-8 pb-8 text-center">
+      <div class="light-sheen-layer"></div>
+
+      <button
+        type="button"
+        onclick="closeFinalModal()"
+        aria-label="Chiudi dedica finale"
+        class="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 border border-amber-200/30 text-amber-100 flex items-center justify-center transition"
+      >
+        ✕
+      </button>
+
+      <div class="relative z-10 text-3xl sm:text-4xl mb-3">🌕✨</div>
+
+      <h3 id="final-modal-title" class="relative z-10 font-serif-title text-2xl sm:text-3xl text-amber-100 uppercase mb-4">
+        Un'Unica Meravigliosa Luna
+      </h3>
+
+      <div class="relative z-10 w-24 h-px mx-auto mb-5 bg-gradient-to-r from-transparent via-amber-200/70 to-transparent"></div>
+
+      <div class="relative z-10 space-y-3.5 font-poetic text-[18px] sm:text-[20px] text-slate-100/95 leading-relaxed mb-6">
+        <p>
+          La profondità autentica e le sorprese inaspettate della tua <span class="text-purple-200">Luna Nuova</span>, il rigore crescente con cui costruisci passo dopo passo ciò in cui credi nella tua <span class="text-sky-200">Luna Crescente</span>, e il fuoco e il magnetismo naturale che sprigioni nella tua <span class="text-rose-200">Luna Piena</span>.
+        </p>
+        <p>
+          Non sei mai soltanto una di queste sfumature: sei l'insieme irripetibile di tutte e tre, la stessa luce meravigliosa che rende speciale ogni giorno accanto a te.
+        </p>
+        <p class="italic text-amber-200 pt-1">
+          E per raggiungerti, attraverserei ogni volta lo spazio intero.
+        </p>
+      </div>
+
+      <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button type="button" onclick="replayLunarVoyage()" class="gem-button !py-2.5 !px-5 !text-sm">
+          <span>🚀</span>
+          <span>Rivedi il viaggio</span>
+        </button>
+        <button
+          type="button"
+          onclick="closeFinalModal()"
+          class="px-5 py-2.5 rounded-full border border-amber-200/35 bg-slate-900/70 hover:bg-slate-800 text-xs sm:text-sm text-amber-100 tracking-wider uppercase transition"
+        >
+          Torna alla vetrata
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1388,10 +1419,8 @@
       mouseUnlocked = true;
       const hotspot = document.getElementById('mouse-hotspot');
       const beachMouse = document.getElementById('beach-mouse-layer');
-      const ctaWrap = document.getElementById('unlock-cta-wrap');
       if (hotspot) hotspot.classList.add('unlocked');
       if (beachMouse) beachMouse.classList.add('mouse-glow');
-      if (ctaWrap) ctaWrap.classList.remove('hidden');
       updateProgressHint();
     }
 
@@ -2032,7 +2061,8 @@
 
       finaleCanvas.classList.add('active');
       document.getElementById('finale-controls').classList.add('active');
-      document.getElementById('final-modal').classList.remove('open');
+      const finalModal = document.getElementById('final-modal');
+      if (finalModal) finalModal.classList.remove('open');
 
       if (voyageRafId) cancelAnimationFrame(voyageRafId);
       voyageRafId = requestAnimationFrame(animateLunarVoyage);
@@ -2043,7 +2073,8 @@
       if (voyageRafId) cancelAnimationFrame(voyageRafId);
       document.getElementById('finale-controls').classList.remove('active');
       setFinaleCaption('');
-      document.getElementById('final-modal').classList.add('open');
+      const finalModal = document.getElementById('final-modal');
+      if (finalModal) finalModal.classList.add('open');
     }
 
     function skipToFinalModal() {
@@ -2055,7 +2086,8 @@
     }
 
     function closeFinalModal() {
-      document.getElementById('final-modal').classList.remove('open');
+      const finalModal = document.getElementById('final-modal');
+      if (finalModal) finalModal.classList.remove('open');
       finaleCanvas.classList.remove('active');
       document.getElementById('finale-controls').classList.remove('active');
       setFinaleCaption('');
@@ -2071,7 +2103,8 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeDedicationModal();
-        if (document.getElementById('final-modal').classList.contains('open')) {
+        const finalModal = document.getElementById('final-modal');
+        if (finalModal && finalModal.classList.contains('open')) {
           closeFinalModal();
         }
       }
